@@ -105,7 +105,7 @@
         <!-- Sidebar -->
         <aside class="perspective-sidebar">
 
-          {{ if .Params.sidebar_links }}
+          {{ if and .Params.sidebar_links (not .Params.sidebar_author_first) }}
           <div class="sidebar-card sidebar-related">
             <h3 class="sidebar-heading">You might be interested in</h3>
             {{ range .Params.sidebar_links }}
@@ -144,6 +144,15 @@
             {{ end }}
             <a href="https://thesciencetalk.com/contact-us/" class="sidebar-btn">{{ if ne .Params.sidebar_author_bio false }}Get in touch →{{ else }}Book a call →{{ end }}</a>
           </div>
+
+          {{ if and .Params.sidebar_links .Params.sidebar_author_first }}
+          <div class="sidebar-card sidebar-related">
+            <h3 class="sidebar-heading">You might be interested in</h3>
+            {{ range .Params.sidebar_links }}
+            <a href="{{ .url }}" class="sidebar-link">{{ .title }}</a>
+            {{ end }}
+          </div>
+          {{ end }}
 
         </aside>
       </div>
