@@ -1,9 +1,9 @@
 ---
 title: "Claude Models Compared: Knowledge Cutoff, Pricing and Plans"
 date: 2026-10-03
-lastmod: 2026-10-08
+lastmod: 2026-12-04
 draft: false
-description: "Claude models compared: knowledge cutoff, strengths and pricing for Fable, Opus, Sonnet and Haiku, plus Free, Pro, Max, Team and Enterprise plans."
+description: "Claude models compared: knowledge cutoff, strengths and pricing for Fable, Opus, Sonnet and Haiku, plus Free, Pro, Max, Ultra, Team and Enterprise plans."
 keywords: ["Claude models", "Claude knowledge cutoff", "Claude Opus vs Sonnet", "Claude Fable", "Claude effort level", "Claude Pro vs Max", "Claude Enterprise pricing", "which Claude model"]
 author: "Pranoti Kshirsagar"
 reading_time: "8 min"
@@ -18,9 +18,9 @@ sidebar_links:
     url: "/ai-guides/use-claude-cowork-safely/"
 ---
 
-This guide compares the Claude models in the chat model menu: Fable, Opus, Sonnet and Haiku, plus the older versions under "More models". It covers each model's knowledge cutoff, strengths and pricing, the Effort setting, and the differences between the Free, Pro, Max, Team and Enterprise plans.
+This guide compares the Claude models in the chat model menu: Fable, Opus, Sonnet and Haiku, plus the older versions under "More models". It covers each model's knowledge cutoff, strengths and pricing, the Effort setting, and the differences between the Free, Pro, Max, Ultra, Team and Enterprise plans.
 
-Every fact here comes from Anthropic's own documentation, linked at the end. Figures are correct as of 8 October 2026.
+Every fact here comes from Anthropic's own documentation, linked at the end. Figures are correct as of 8 October 2026. Plan details last reviewed and updated on 4 December 2026: Anthropic has renamed the Max 20x plan to Ultra; existing Max 20x subscribers move to Ultra automatically, with no price change.
 
 ## Which Claude model should I use?
 
@@ -132,11 +132,15 @@ Chat on web, desktop and mobile. Web search, file creation, memory, [connectors]
 
 **Pro: $20/month, or $17/month billed annually ($200 up front)**
 
-At least 5x more usage per 5-hour session than Free. Adds Opus, Claude Code, Claude in Chrome, Research, Projects (Free is limited to 5).
+More usage than Free, every 5 hours and every week. Adds Opus, Claude Code, Claude in Chrome, Research, Projects (Free is limited to 5).
 
-**Max: From $100/month**
+**Max: $100/month**
 
-Choose 5x or 20x more usage per 5-hour session than Pro. Higher output limits, priority access at high traffic times.
+5x Pro usage every 5 hours and every week. $100 a month in API credits, priority access at high traffic times.
+
+**Ultra: $200/month**
+
+Formerly Max 20x. 10x Pro usage every week, and no 5-hour limit for verified accounts. $200 a month in API credits.
 
 **Team: Standard seat $25/month ($20 billed annually). Premium seat $125/month ($100 billed annually)**
 
@@ -146,7 +150,7 @@ Single sign-on (SSO), admin controls for connectors. Standard seats get more usa
 
 Role-based access with fine-grained permissions, SCIM, audit logs, compliance API, custom data retention controls.
 
-Fable access differs by plan. Free has none. Pro gets it through "usage credits". Max gets it within "50% of weekly limits", as do Team premium seats. Enterprise includes it.
+Fable access differs by plan. Free has none. Pro gets it through "usage credits". Max and Ultra get it within "50% of weekly limits", as do Team premium seats. Enterprise includes it.
 
 Prices exclude tax, and Anthropic states that prices and plans "are subject to change". On Enterprise, an administrator can turn off models or effort levels for your role. If an option you expect is missing, ask your admin.
 
@@ -168,9 +172,9 @@ Claude Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 have a reliable knowledge c
 
 Anthropic's Claude Academy recommends Haiku for simple questions and quick lookups, Sonnet for writing, coding and moderate analysis, Opus for deep research and analysis you will question and build on, and Fable for long tasks with many connected steps or dense source material.
 
-### What is the difference between Claude Pro and Max?
+### What is the difference between Claude Pro, Max and Ultra?
 
-Pro costs $20 per month, or $17 per month billed annually. Max starts at $100 per month and gives 5x or 20x more usage per 5-hour session than Pro, plus higher output limits and priority access at high traffic times. Source: claude.com/pricing, checked 3 October 2026.
+Pro costs $20 per month, or $17 per month billed annually. Max costs $100 per month and gives 5x Pro usage every 5 hours and every week, plus priority access at high traffic times. Ultra, formerly Max 20x, costs $200 per month and gives 10x Pro usage every week, with no 5-hour limit for verified accounts. Source: claude.com/pricing and the Claude Help Center, checked 4 December 2026.
 
 ### Do I need Claude in Chrome for Claude to search the web?
 
@@ -187,3 +191,4 @@ No. Anthropic's help centre states that there is no web search toggle and that C
 - [Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome), Claude Help Center
 - [Commitments on model deprecation and preservation](https://www.anthropic.com/research/deprecation-commitments), Anthropic
 - [Pricing](https://claude.com/pricing), Claude
+- [What is the Ultra plan?](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan), Claude Help Center

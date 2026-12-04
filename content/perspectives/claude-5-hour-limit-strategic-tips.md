@@ -1,7 +1,7 @@
 ---
 title: "Claude's 5-Hour Limit: 7 Strategic Tips for AI Power Users"
 date: 2026-05-05
-lastmod: 2026-09-08
+lastmod: 2026-12-04
 draft: false
 category: "perspectives"
 pillar: "AI Adoption"
@@ -43,7 +43,7 @@ sidebar_product:
   footnote: "Instant PDF delivery"
 ---
 
-*Last reviewed and updated on 8 September 2026 against Anthropic's official documentation. Current position: paid plans (Pro, Max, Team, Enterprise) now enforce a weekly usage limit, a separate cap for Opus and one for all models, alongside the 5-hour rolling window. In Claude Code, `/model` switches model and saves it as your default for new sessions; press `s` in the picker to switch for the current session only. MCP tool definitions load lazily by default, so idle connectors carry less context cost than they used to.*
+*Last reviewed and updated on 4 December 2026 against Anthropic's official documentation. Current position: paid plans now enforce a weekly usage limit across all models alongside the 5-hour rolling window, and Max and Ultra add a separate weekly cap for Fable. Anthropic has renamed the Max 20x plan to Ultra; existing Max 20x subscribers move to Ultra automatically, with no price change. Verified Ultra accounts have no 5-hour limit. In Claude Code, `/model` switches model and saves it as your default for new sessions; press `s` in the picker to switch for the current session only. MCP tool definitions load lazily by default, so idle connectors carry less context cost than they used to.*
 
 The 5-hour limit is a session budget, not a wall. Here is how I work with it strategically in my own Claude sessions.
 

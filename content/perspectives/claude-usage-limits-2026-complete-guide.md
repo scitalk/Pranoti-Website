@@ -1,9 +1,9 @@
 ---
 title: "Claude Usage Limits 2026: The Complete Guide"
 date: 2026-07-24
-lastmod: 2026-09-08
+lastmod: 2026-12-04
 draft: false
-description: "How Claude's usage limits work in 2026: the 5-hour rolling window, Free vs Pro vs Max caps, peak-hour rules, and how to pick the right plan."
+description: "How Claude's usage limits work in 2026: the 5-hour rolling window, Free vs Pro vs Max vs Ultra caps, peak-hour rules, and how to pick the right plan."
 keywords: ["Claude usage limits 2026", "Claude Pro vs Max limits", "Claude 5-hour session limit", "Claude Free vs Pro vs Max", "Claude Code usage limits", "Claude extra usage cost", "Claude plan comparison"]
 author: "Pranoti Kshirsagar"
 reading_time: "9 min"
@@ -36,7 +36,7 @@ sidebar_product:
   footnote: "Instant PDF delivery"
 ---
 
-*Last reviewed and updated on 8 September 2026 against Anthropic's official documentation.*
+*Last reviewed and updated on 4 December 2026 against Anthropic's official documentation. Anthropic has renamed the Max 20x plan to Ultra; existing Max 20x subscribers move to Ultra automatically, with no price change. Max is now a single plan at $100 a month, and Ultra costs $200 a month.*
 
 Claude's usage limits are one of the most-asked, least-clearly-answered questions for daily work use. Help articles, forum threads, and blog posts scatter the mechanics, plan differences, and cost tradeoffs. This guide puts the complete picture in one place: mechanics, plans, cost, and a decision framework.
 
@@ -48,24 +48,26 @@ Claude's usage limit is not a daily message cap. It does not reset at midnight. 
 
 Message weight is not uniform, either. A short question in a fresh conversation costs far fewer tokens than the same question sent as message 20 in a long thread. Claude re-reads the entire conversation history on every send. Long conversations cost more. Starting a fresh chat for a new topic is one of the most effective ways to extend a session.
 
-## Free vs. Pro vs. Max: what you actually get
+## Free vs. Pro vs. Max vs. Ultra: what you actually get
 
-Anthropic does not publish exact message counts per window. Its official comparison is relative, not absolute: each tier is described as a multiple of the one below it.
+Anthropic does not publish exact message counts per window. Its official comparison is relative, not absolute: Pro is described as more usage than Free, and Max and Ultra as multiples of Pro.
 
-| Plan | Usage per 5-hour session | Weekly cap | Usage credits |
-|---|---|---|---|
-| Free | Baseline | No | No |
-| Pro | At least 5x Free | Yes | Yes |
-| Max 5x | 5x Pro | Yes | Yes |
-| Max 20x | 20x Pro | Yes | Yes |
+| Plan | Price | Limit every 5 hours | Limit every week | Usage credits |
+|---|---|---|---|---|
+| Free | $0 | Limited | Limited | No |
+| Pro | $20/month, or $17/month billed annually | More than Free | Yes | Yes |
+| Max | $100/month | 5x Pro | 5x Pro | Yes |
+| Ultra | $200/month | No 5-hour limit for verified accounts | 10x Pro | Yes |
 
-Anthropic frames every tier as a multiple, not a message count. Your actual capacity depends on message length, attached files, conversation length, and the model you use. On Team plans, Standard seats give more than Pro and Premium seats give 5x more than Standard.
+[Ultra replaced Max 20x.](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan) Max and Ultra also have a separate weekly limit for Fable, which can use up to half of the weekly limit. Unverified Ultra accounts get a temporary limit until Anthropic verifies them. Source: [claude.com/pricing](https://claude.com/pricing), checked 4 December 2026.
+
+Anthropic frames every tier in relative terms, not as a message count. Your actual capacity depends on message length, attached files, conversation length, and the model you use. On Team plans, Standard seats give more than Pro and Premium seats give 5x more than Standard.
 
 **Claude Code specifically:** on May 6, 2026, Anthropic doubled Claude Code's 5-hour rate limits for Pro, Max, Team, and seat-based Enterprise accounts. This applies to Claude Code, not to claude.ai chat or Desktop. If you compare plans for Claude Code work, factor it in.
 
 ## Peak hours: what is and isn't official
 
-Anthropic's [Pro plan page](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan) states that "during peak hours, the Pro plan offers at least five times the usage per session compared to our free service." Anthropic has not published which hours count as peak, the time zone they are measured in, or how many users are affected. Any specific window or percentage circulating online is not from an official source.
+Anthropic's [Pro plan page](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan) now says only that Pro "offers more usage per session than the Free plan," and lists "priority access to Claude during high-traffic periods." It no longer gives a peak-hours multiple. Anthropic has not published which hours count as peak, the time zone they are measured in, or how many users are affected. Any specific window or percentage circulating online is not from an official source.
 
 **What is official:** in its [May 2026 capacity announcement](https://www.anthropic.com/news/higher-limits-spacex), Anthropic confirmed it was "removing the peak hours limit reduction on Claude Code for Pro and Max accounts," alongside doubling Claude Code's 5-hour rate limits for Pro, Max, Team, and seat-based Enterprise plans.
 
@@ -84,7 +86,7 @@ A conversation can run out of context window (Claude starts to forget earlier pa
 
 ## What it costs: plans, extra usage, and when to upgrade
 
-Once you hit your plan's session limit, Pro, Max 5x, and Max 20x subscribers can continue to work with **usage credits (formerly "extra usage")**. Anthropic bills these at standard API rates, under a monthly spending cap you set yourself. You can view real-time consumption and adjust the cap any time in **Settings → Usage**. [Confirmed by the Claude Help Center.](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)
+Once you hit your plan's session limit, Pro, Max, and Ultra subscribers can continue to work with **usage credits (formerly "extra usage")**. Anthropic bills these at standard API rates, under a monthly spending cap you set yourself. You can view real-time consumption and adjust the cap any time in **Settings → Usage**. [Confirmed by the Claude Help Center.](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)
 
 This changes the upgrade decision. The real question is not "do I need a bigger plan." It is: **do I hit my limit occasionally, or constantly?**
 
@@ -101,7 +103,7 @@ This changes the upgrade decision. The real question is not "do I need a bigger 
 → **Pro**, with usage credits enabled as a safety net for occasional overflow days.
 
 **"I run long Claude Code sessions: multi-file refactors, agentic workflows, automation builds."**
-→ **Max 5x or Max 20x.** Factor in the May 2026 Claude Code doubling. Your effective headroom is higher than the plan tier alone suggests.
+→ **Max or Ultra.** Verified Ultra accounts have no 5-hour limit, only a weekly one. Factor in the May 2026 Claude Code doubling. Your effective headroom is higher than the plan tier alone suggests.
 
 **"I hit my limit most days regardless of plan."**
 → Before you upgrade, apply the habits from the [strategic tips guide](/perspectives/claude-5-hour-limit-strategic-tips/): model selection, batching, starting fresh threads. These often recover more capacity than the next plan tier.

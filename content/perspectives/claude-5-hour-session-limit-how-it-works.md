@@ -1,7 +1,7 @@
 ---
 title: "Claude's 5-Hour Session Limit: How It Actually Works"
 date: 2026-04-23
-lastmod: 2026-09-08
+lastmod: 2026-12-04
 draft: false
 description: "How Claude's 5-hour session window really works, what Anthropic does and doesn't confirm about peak hours, and five habits that give you more from every session."
 keywords: ["how Claude session limit works", "Claude 5-hour session window mechanics", "Claude peak hours Europe", "Claude session window explained", "Claude context reset", "Claude usage window", "knowledge worker AI productivity"]
@@ -34,7 +34,7 @@ sidebar_product:
   footnote: "Instant PDF delivery"
 ---
 
-*Last reviewed and updated on 8 September 2026 against Anthropic's official documentation.*
+*Last reviewed and updated on 4 December 2026 against Anthropic's official documentation. Anthropic has renamed the Max 20x plan to Ultra; existing Max 20x subscribers move to Ultra automatically, with no price change. Verified Ultra accounts have no 5-hour limit.*
 
 You sit mid-task, deep in a document, and Claude stops responding. The message reads: *5-hour limit reached, resets at [time].* It always happens at the worst possible moment.
 
@@ -50,13 +50,13 @@ If your first message goes out at 09:00, your session window runs until 14:00. T
 
 All Claude surfaces draw from the same pool. Whether you use Claude on the web, the desktop app, or Claude Code in the terminal, every interaction counts against the same session limit. There is no separate allocation per device or interface.
 
-Paid plans also carry a weekly limit on top of the 5-hour window: one cap across all models, and a separate, tighter cap for Opus. It resets at a fixed time each week assigned to your account. The 5-hour window is the one you bump into several times a day. The weekly cap is the ceiling across a full week.
+Paid plans also carry a weekly limit on top of the 5-hour window: one cap across all models, and on Max and Ultra a separate cap for Fable. Verified Ultra accounts have no 5-hour limit, only the weekly one. It resets at a fixed time each week assigned to your account. The 5-hour window is the one you bump into several times a day. The weekly cap is the ceiling across a full week.
 
 Message weight is not uniform. A short question in a fresh conversation costs far fewer tokens than the same question sent as message 20 in a long thread, because Claude re-reads the entire conversation history each time you send a message. A thread with large file attachments compounds this further. The practical implication is that long conversations are expensive. Starting a fresh chat for a new topic is one of the most effective ways to extend your session.
 
 ## Peak hours: what Anthropic actually confirms
 
-Anthropic references "peak hours" in its own plan documentation. The [Pro plan page](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan) states that "during peak hours, the Pro plan offers at least five times the usage per session compared to our free service." Anthropic has not published which hours count as peak, the time zone they are measured in, or how many users are affected. Any specific window or percentage circulating online is not from an official source.
+Anthropic references "peak hours" in its own plan documentation. The [Pro plan page](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan) now says only that Pro "offers more usage per session than the Free plan," and lists "priority access to Claude during high-traffic periods." Anthropic has not published which hours count as peak, the time zone they are measured in, or how many users are affected. Any specific window or percentage circulating online is not from an official source.
 
 What is on the record: in its [May 2026 capacity announcement](https://www.anthropic.com/news/higher-limits-spacex), Anthropic confirmed it was "removing the peak hours limit reduction on Claude Code for Pro and Max accounts." For claude.ai chat and Claude Desktop, the current [Help Center usage-limits article](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) does not mention peak hours at all.
 
@@ -80,9 +80,9 @@ These are grounded in how the session mechanics actually work, not workarounds.
 
 **Use a lighter model for lighter tasks.** Claude Sonnet handles most writing, editing, summarizing, and research tasks very well. Opus consumes your session allowance significantly faster. Reserve Opus for tasks where the reasoning difference is meaningful.
 
-**Run your heaviest sessions when the service feels quieter.** Anthropic says Pro usage per session is higher during peak hours than Free, but it does not publish the peak window for chat or Desktop. If you notice slower responses or faster depletion at a particular time of day, move long, complex sessions, such as a full grant section, a detailed literature review, or a multi-step analysis, to a quieter part of your day.
+**Run your heaviest sessions when the service feels quieter.** Anthropic lists priority access during high-traffic periods as a paid-plan benefit, but it does not publish the peak window for chat or Desktop. If you notice slower responses or faster depletion at a particular time of day, move long, complex sessions, such as a full grant section, a detailed literature review, or a multi-step analysis, to a quieter part of your day.
 
-**Enable usage credits as a safety net.** On Pro, Max 5x, and Max 20x, once you reach your limit you can keep working with usage credits, billed at standard API pricing rates under a monthly spending cap you set yourself. Turn them on in Settings → Usage.
+**Enable usage credits as a safety net.** On Pro, Max, and Ultra, once you reach your limit you can keep working with usage credits, billed at standard API pricing rates under a monthly spending cap you set yourself. Turn them on in Settings → Usage.
 
 ## Why this matters if you use Claude for serious work
 

@@ -1,7 +1,7 @@
 ---
 title: "Claude Cowork Safety: Permissions, Modes and What to Avoid"
 date: 2026-05-26
-lastmod: 2026-09-08
+lastmod: 2026-12-04
 slug: "use-claude-cowork-safely"
 draft: false
 description: "Claude Cowork gives Claude direct access to your files, browser, and apps. Learn which permissions to enable, when to use each mode, and what to avoid."
@@ -20,13 +20,13 @@ sidebar_links:
     url: "/ai-guides/model-context-protocol-non-developers/"
 ---
 
-*Last reviewed and updated on 8 September 2026 against Anthropic's official documentation. Claude Cowork has changed substantially since first publication: sessions now run in the cloud on Anthropic's servers and reach your computer through the Claude Desktop app, Cowork is available on web and mobile as well as desktop, and scheduled tasks run remotely.*
+*Last reviewed and updated on 4 December 2026 against Anthropic's official documentation. Claude Cowork has changed substantially since first publication: sessions now run in the cloud on Anthropic's servers and reach your computer through the Claude Desktop app, Cowork is available on web and mobile as well as desktop, and scheduled tasks run remotely.*
 
 Claude Cowork is Anthropic's agentic feature for cross-app knowledge work. Cowork sessions run in the cloud on Anthropic's servers, and Claude reaches your files, browser, and apps through the Claude Desktop app. Claude can read and write local files, work across connected apps, and act in a browser. That capability is genuinely useful, but it also means Claude can make changes that are difficult to undo. This guide covers Claude Cowork safety: which permissions to grant, which modes to use for which tasks, and the configurations that introduce the most risk.
 
 ## What you need before starting
 
-- A **paid Claude plan** (Pro, Max, Team, or Enterprise). Cowork runs on web at claude.ai and in the Claude mobile apps as well as on desktop
+- A **paid Claude plan** (Pro, Max, Ultra, Team, or Enterprise). Cowork runs on web at claude.ai and in the Claude mobile apps as well as on desktop
 - **Claude Desktop** for macOS or Windows, latest version from [claude.com/download](https://claude.com/download), open and connected. This is required for local file access, browser use, and computer use, including when you drive a session from web or mobile
 - A clear sense of which files and folders you want Claude to work with before you start
 
