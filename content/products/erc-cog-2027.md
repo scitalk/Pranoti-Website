@@ -1,6 +1,6 @@
 ---
-title: "ERC Consolidator Grant 2027 — 50 Official Resources"
-description: "50 verified official resources for your ERC CoG 2027 application. Organised into 11 sections. Compiled by The Science Talk."
+title: "ERC Consolidator Grant 2027 — 52 Official Resources"
+description: "52 verified official resources for your ERC CoG 2027 application. Organised into 11 sections. Compiled by The Science Talk."
 layout: "erc-cog-2027"
 url: "/products/erc-consolidator-grant-resource-kit/"
 price: "49"
