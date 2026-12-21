@@ -2,7 +2,7 @@
 title: "Claude Account Banned? Why It Happens and How to Appeal"
 date: 2026-12-21
 lastmod: 2026-12-21
-draft: true
+draft: false
 description: "Learn why Anthropic bans Claude accounts, how to appeal, what happens to your data and subscription, and which GDPR rights EU users have."
 keywords: ["claude account banned", "claude account suspended", "claude ban appeal", "claude account disabled", "why was my claude account banned", "claude account banned for no reason", "claude account banned under 18", "claude account banned refund"]
 author: "Pranoti Kshirsagar"
