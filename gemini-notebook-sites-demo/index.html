@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Seeing the Unseen — Dispatches from Under the Microscope</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series, in order of use */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 12%, transparent);
+      --sky-border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+
+      /* Shared tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Narrative type scale (adjusted slightly up for EB Garamond readability) */
+      --display-size: clamp(2.65rem, 1.7rem + 3.8vw, 4.75rem);
+      --headline-size: clamp(1.9rem, 1.35rem + 1.9vw, 2.75rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 280ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header with subtle brass wash */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 18ch;
+    }
+
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: clamp(1.08rem, 1.02rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .lede strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Quick jump navigation inside hero (scroll landmarks, not tabs) */
+    .landmark-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+
+    .landmark-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .landmark-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    /* Asymmetric hero metric tiles */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1.1fr;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .stat-tile {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(2rem, 1.5rem + 1.4vw, 2.75rem);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .stat-value.accent-brass {
+      color: var(--primary);
+    }
+
+    .stat-note {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Narrative sections */
+    .story-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 28ch;
+    }
+
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .prose-col {
+      max-width: 65ch;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .prose-col p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose-col p.muted {
+      color: var(--on-surface-variant);
+    }
+
+    .prose-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .callout-aside {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .callout-aside p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    .callout-aside strong {
+      color: var(--on-surface);
+    }
+
+    /* Observation well */
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface);
+    }
+
+    /* Section 1: Scale Observatory */
+    .scale-ruler {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .scale-stop {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: center;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .scale-stop:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .scale-stop[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--panel-highlight);
+    }
+
+    .scale-stop-num {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .scale-stop[aria-pressed="true"] .scale-stop-num {
+      color: var(--primary);
+    }
+
+    .scale-stop-name {
+      font-size: 0.8125rem;
+      line-height: 1.3;
+      color: var(--on-surface-variant);
+    }
+
+    .scale-stop[aria-pressed="true"] .scale-stop-name {
+      color: var(--on-surface);
+    }
+
+    .scale-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: center;
+      margin-top: var(--space-lg);
+    }
+
+    .scale-svg-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .scale-svg-box svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    .scale-readout {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: var(--brass-border);
+    }
+
+    .scale-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+    }
+
+    .meta-cell {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .meta-val {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Section 2: Analogy Triptych + Archive Explorer */
+    .analogy-triptych {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .analogy-card {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .analogy-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .analogy-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    .analogy-card .analogy-who {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+
+    .archive-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .archive-controls {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+
+    .text-input::placeholder {
+      color: var(--secondary);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    .researcher-list {
+      max-height: 440px;
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-xs);
+      padding-right: var(--space-xs);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+
+    .researcher-row {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .researcher-row:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .researcher-row[aria-selected="true"] {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .row-main {
+      display: grid;
+      gap: calc(var(--space-xs) / 2);
+    }
+
+    .row-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .row-inst {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .row-domain {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+
+    .dossier-card {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      min-height: 440px;
+    }
+
+    .dossier-header {
+      display: grid;
+      gap: var(--space-xs);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .dossier-name {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.1rem);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .dossier-role {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .dossier-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .dossier-block p {
+      margin: 0;
+      font-size: 0.975rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    .dossier-analogy-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 2px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .dossier-analogy-box p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Section 3: Global Mobility & Crossovers */
+    .journey-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .journey-selector {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .journey-btn {
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: calc(var(--space-xs) / 2);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .journey-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .journey-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .journey-btn-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .journey-btn-route {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+    }
+
+    .journey-btn[aria-pressed="true"] .journey-btn-route {
+      color: var(--primary);
+    }
+
+    .route-stops {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .route-step {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .route-step-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--primary);
+    }
+
+    .route-step-place {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .route-step-note {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .crossover-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.nocturne-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    table.nocturne-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+    }
+
+    table.nocturne-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+
+    table.nocturne-table td.num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Section 4: Three Wishes Chart & Voices */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .chart-well {
+      position: relative;
+      min-height: 330px;
+      height: 330px;
+      width: 100%;
+    }
+
+    .chart-well canvas {
+      cursor: pointer;
+    }
+
+    .wish-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .testimony-list {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .testimony-item {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .testimony-who {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .testimony-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Section 5: Beyond Eureka (Card Grid) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .card-inner {
+      display: grid;
+      gap: var(--space-sm);
+      height: 100%;
+      align-content: start;
+    }
+
+    @container (min-width: 420px) {
+      .card-inner.split-wide {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    .motivation-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .motivation-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+    }
+
+    .motivation-voices {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+
+    /* Sources Footer */
+    .sources-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .sources-footer p {
+      margin: 0;
+      max-width: 75ch;
+      line-height: 1.55;
+    }
+
+    .empty-state {
+      padding: var(--space-lg);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: start;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .action-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .action-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .scale-ruler {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .prose-split,
+      .scale-stage,
+      .analogy-triptych,
+      .archive-shell,
+      .journey-shell,
+      .wishes-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .stats-grid,
+      .scale-ruler,
+      .scale-meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .panel,
+      .observation-well {
+        padding: var(--space-md);
+      }
+      .chart-well {
+        min-height: 280px;
+        height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-header">
+    <div class="hero-inner">
+      <p class="coord-label">UNDER THE MICROSCOPE · ARCHIVE SYNTHESIS · EPISODES 001–229</p>
+      <h1 class="title">Seeing the <em>Unseen</em>: Inside the Labs, Metaphors, and Wishes of Nanoscale Scientists</h1>
+      <p class="deck-brass">MATERIALS SCIENCE · QUANTUM OPTICS · 2D CRYSTALS · GLOBAL RESEARCH CULTURE</p>
+      <p class="lede">
+        Across more than two hundred conversations hosted by Pranoti Kshirsagar and Svenja Lohmann on <strong>Under the Microscope</strong>, researchers in nanoscience, materials engineering, and quantum physics describe two parallel worlds: the atomic architectures they sculpt in cleanrooms and synchrotrons, and the human realities of building a life in modern science.
+      </p>
+
+      <nav class="landmark-nav" aria-label="Section landmarks">
+        <button type="button" class="landmark-btn" onclick="jumpToSection('sec-scale')">01 · Scale Observatory</button>
+        <button type="button" class="landmark-btn" onclick="jumpToSection('sec-archive')">02 · Metaphors &amp; Researcher Archive</button>
+        <button type="button" class="landmark-btn" onclick="jumpToSection('sec-mobility')">03 · Global Mobility &amp; Crossovers</button>
+        <button type="button" class="landmark-btn" onclick="jumpToSection('sec-wishes')">04 · The Three Wishes</button>
+        <button type="button" class="landmark-btn" onclick="jumpToSection('sec-horizons')">05 · Beyond Eureka</button>
+      </nav>
+
+      <div class="stats-grid">
+        <div class="panel stat-tile">
+          <span class="coord-label">CORPUS SCOPE</span>
+          <div class="stat-value accent-brass">48</div>
+          <p class="stat-note">Distinct researchers indexed in the interactive archive from transcripts, rosters, and global directories.</p>
+        </div>
+        <div class="panel stat-tile">
+          <span class="coord-label">FINEST APERTURE</span>
+          <div class="stat-value">0.34 nm</div>
+          <p class="stat-note">Thickness of a single graphene sheet removed to carve atomic-scale filtration capillaries (Ashok Keerthi).</p>
+        </div>
+        <div class="panel stat-tile">
+          <span class="coord-label">EXTREME SYNTHESIS</span>
+          <div class="stat-value">150 GPa</div>
+          <p class="stat-note">Target hardness for high-pressure "diamond version 2" structures, up from 100 GPa (Jodie Bradby).</p>
+        </div>
+        <div class="panel stat-tile">
+          <span class="coord-label">TIME RESOLUTION</span>
+          <div class="stat-value">1 ps</div>
+          <p class="stat-note">Neutron spin-echo reach achieved by subtracting magnetic fields with counter-coils (Johanna K. Jochum).</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECTION 1: SCALE OBSERVATORY -->
+    <section id="sec-scale" class="story-section reveal-section">
+      <div class="section-head">
+        <p class="coord-label">01 · MAGNITUDE &amp; INSTRUMENTATION</p>
+        <h2 class="section-title">Nanoscience is defined less by one material than by <em>how</em> you measure the gap between atoms and devices</h2>
+      </div>
+
+      <div class="prose-split">
+        <div class="prose-col">
+          <p>
+            To a non-specialist, "nanoscience" sounds like a single tiny realm. Inside the transcripts, it spans nearly eight orders of magnitude in space and twelve in time—from a 3.4-Ångström slit carved inside graphite to truck-portable plasma accelerators and 68,000-amp superconducting fusion cables.
+          </p>
+          <p class="muted">
+            Because nobody can see a point defect in nickel oxide or a single exciton inside a quantum dot with ordinary light, the field progresses in lockstep with its probes: Kelvin probe force microscopy, femtosecond lasers, focused ion beams, synchrotron X-ray scattering, and dilution refrigerators. Select a scale stop below to inspect what happens at that dimension and which instruments bring it into focus.
+          </p>
+        </div>
+        <aside class="callout-aside" aria-label="Scale perspective">
+          <span class="coord-label">BENCHMARK RATIO</span>
+          <p>
+            <strong>Why reactions get messy at 5 nm:</strong> As Tim Dreier points out, a single 5-nanometer gold nanoparticle—tiny to a microscope—already contains roughly <strong>4,000 atoms</strong>. Tracking every bond-forming step atom-by-atom is exponentially harder than in small-molecule organic chemistry.
+          </p>
+        </aside>
+      </div>
+
+      <div class="panel">
+        <div class="scale-ruler" role="group" aria-label="Select a nanoscale regime">
+          <button type="button" class="scale-stop" data-scale="0" aria-pressed="true" onclick="selectScale(0)">
+            <span class="scale-stop-num">0.34 nm</span>
+            <span class="scale-stop-name">Graphene Capillary</span>
+          </button>
+          <button type="button" class="scale-stop" data-scale="1" aria-pressed="false" onclick="selectScale(1)">
+            <span class="scale-stop-num">1–5 nm</span>
+            <span class="scale-stop-name">Gold Clusters &amp; QDs</span>
+          </button>
+          <button type="button" class="scale-stop" data-scale="2" aria-pressed="false" onclick="selectScale(2)">
+            <span class="scale-stop-num">10–100 nm</span>
+            <span class="scale-stop-name">Hockey Sticks &amp; Dots</span>
+          </button>
+          <button type="button" class="scale-stop" data-scale="3" aria-pressed="false" onclick="selectScale(3)">
+            <span class="scale-stop-num">0.5–500 nm</span>
+            <span class="scale-stop-name">SAXS &amp; Milkshakes</span>
+          </button>
+          <button type="button" class="scale-stop" data-scale="4" aria-pressed="false" onclick="selectScale(4)">
+            <span class="scale-stop-num">150 GPa / 2,000 °C</span>
+            <span class="scale-stop-name">Extreme Lattices</span>
+          </button>
+          <button type="button" class="scale-stop" data-scale="5" aria-pressed="false" onclick="selectScale(5)">
+            <span class="scale-stop-num">1 ps / Mobile</span>
+            <span class="scale-stop-name">Ultrafast &amp; Plasma</span>
+          </button>
+        </div>
+
+        <div class="scale-stage">
+          <div class="scale-svg-box" id="scale-svg-container" aria-live="polite"></div>
+          <div class="scale-readout" id="scale-readout"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: IN OTHER WORDS & ARCHIVE -->
+    <section id="sec-archive" class="story-section reveal-section">
+      <div class="section-head">
+        <p class="coord-label">02 · IN OTHER WORDS</p>
+        <h2 class="section-title">When jargon is banned, atomic physics sounds like <em>lasagna, salad bowls, and sliced cake</em></h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Every guest on <em>Under the Microscope</em> faces the same recurring prompt: explain your proudest or most unusual research project <strong>"in other words"—no buzzwords allowed</strong>. What emerges is a shared vernacular of kitchens, workshops, and games that makes abstract physical chemistry tangible.
+        </p>
+      </div>
+
+      <div class="analogy-triptych">
+        <article class="panel analogy-card">
+          <span class="badge badge-brass">2D CHEMISTRY</span>
+          <h3>Lasagna á la Nano</h3>
+          <p>
+            Double-layered hydroxides are built like lasagna: thin sheets of 2+ and 3+ metal cations act as the pasta layers, while exchangeable anions—carbonates, nitrates, chlorides—and water sit in between like tomato sauce.
+          </p>
+          <div class="analogy-who">JARRETT DILLENBURGER · UNIV. OF PENNSYLVANIA</div>
+        </article>
+        <article class="panel analogy-card">
+          <span class="badge">ATOMIC ORBITS</span>
+          <h3>A Marble in a Salad Bowl</h3>
+          <p>
+            To explain quantum atomic cores to visiting schoolchildren, glue a large glass marble at the bottom of a salad bowl as the nucleus, then swing a smaller marble along the curved inner wall to mimic orbital confinement.
+          </p>
+          <div class="analogy-who">CORNELIA HOFMANN · ATTOSECOND PHYSICS</div>
+        </article>
+        <article class="panel analogy-card">
+          <span class="badge">NANOFABRICATION</span>
+          <h3>Slicing Cake with an Ion Knife</h3>
+          <p>
+            To inspect why high-temperature optical metamaterials endure 1,000–2,000 °C, a Focused Ion Beam acts like a knife cutting a five-layer cake—revealing that the bottom layers intermixed while the surface still worked.
+          </p>
+          <div class="analogy-who">JOSE L. OCANA-PUJOL · OPTICAL METAMATERIALS</div>
+        </article>
+      </div>
+
+      <div class="panel">
+        <div class="archive-shell">
+          <div class="archive-controls">
+            <div class="field-group">
+              <label for="archive-search" class="field-label">Search 48 featured researchers, materials, or analogies</label>
+              <input id="archive-search" type="text" class="text-input" placeholder="e.g., graphene, helium, olive oil, perovskite, SAXS…" oninput="onSearchInput(this.value)">
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Filter by research domain</span>
+              <div class="filter-row" role="group" aria-label="Domain filter">
+                <button type="button" class="chip-btn" data-domain="all" aria-pressed="true" onclick="setDomainFilter('all')">All (48)</button>
+                <button type="button" class="chip-btn" data-domain="quantum" aria-pressed="false" onclick="setDomainFilter('quantum')">Quantum &amp; Optics</button>
+                <button type="button" class="chip-btn" data-domain="twod" aria-pressed="false" onclick="setDomainFilter('twod')">2D &amp; Surfaces</button>
+                <button type="button" class="chip-btn" data-domain="energy" aria-pressed="false" onclick="setDomainFilter('energy')">Energy &amp; Catalysts</button>
+                <button type="button" class="chip-btn" data-domain="bio" aria-pressed="false" onclick="setDomainFilter('bio')">Bio &amp; Medicine</button>
+                <button type="button" class="chip-btn" data-domain="tools" aria-pressed="false" onclick="setDomainFilter('tools')">Tools, AI &amp; Extremes</button>
+              </div>
+            </div>
+
+            <div class="coord-label" id="archive-count">SHOWING 48 OF 48 RESEARCHERS</div>
+
+            <div class="researcher-list" id="researcher-list" role="listbox" aria-label="Researchers directory"></div>
+          </div>
+
+          <div class="observation-well dossier-card" id="archive-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: GLOBAL MOBILITY & INTERDISCIPLINARY CROSSOVERS -->
+    <section id="sec-mobility" class="story-section reveal-section">
+      <div class="section-head">
+        <p class="coord-label">03 · BORDERS &amp; CROSSOVERS</p>
+        <h2 class="section-title">Discovery rarely stays in one country—or inside one academic department</h2>
+      </div>
+
+      <div class="prose-split">
+        <div class="prose-col">
+          <p>
+            Reading across the directory and career interviews reveals two defining rhythms. First, early- and mid-career researchers routinely stitch together laboratories across three or four countries—not as sightseeing, but because specialized cleanrooms, synchrotrons, and neutron sources sit in specific cities around the globe.
+          </p>
+          <p class="muted">
+            Second, pivotal breakthroughs happen when scientists step outside their original training: a wet-lab chemist learning Python and machine learning to parse 100,000 synchrotron datasets, or a solid-state physicist walking down the hall to collaborate with soft-matter theorists and realizing both groups simply used different vocabularies for the same transport equation.
+          </p>
+        </div>
+        <aside class="callout-aside" aria-label="QuanTour hardware relay">
+          <span class="coord-label">THE QUANTOUR RELAY</span>
+          <p>
+            <strong>Hardware on a train across Europe:</strong> Rather than relying only on papers, Armando Rastelli, Tobias Heindel, and Anna Musial describe shipping a semiconductor quantum-light source from Berlin to Linz and across Europe—performing measurements at each station to build the first standardized comparison protocol.
+          </p>
+        </aside>
+      </div>
+
+      <div class="panel">
+        <div class="journey-shell">
+          <div class="journey-selector" role="group" aria-label="Select a scientist trajectory">
+            <span class="field-label">Select a multi-country or cross-discipline trajectory</span>
+            <button type="button" class="journey-btn" data-journey="0" aria-pressed="true" onclick="selectJourney(0)">
+              <span class="journey-btn-name">Ahmad R. Kirmani</span>
+              <span class="journey-btn-route">INDIA → SAUDI ARABIA → US (NIST → NREL)</span>
+            </button>
+            <button type="button" class="journey-btn" data-journey="1" aria-pressed="false" onclick="selectJourney(1)">
+              <span class="journey-btn-name">Antonija Grubisic-Cabo</span>
+              <span class="journey-btn-route">CROATIA → DENMARK → SWEDEN → NETHERLANDS</span>
+            </button>
+            <button type="button" class="journey-btn" data-journey="2" aria-pressed="false" onclick="selectJourney(2)">
+              <span class="journey-btn-name">Rebecca Pittkowski</span>
+              <span class="journey-btn-route">GERMANY → CZECHIA → SWITZERLAND → DENMARK</span>
+            </button>
+            <button type="button" class="journey-btn" data-journey="3" aria-pressed="false" onclick="selectJourney(3)">
+              <span class="journey-btn-name">Rinaldo Trotta</span>
+              <span class="journey-btn-route">ITALY → GERMANY → AUSTRIA → ITALY</span>
+            </button>
+            <button type="button" class="journey-btn" data-journey="4" aria-pressed="false" onclick="selectJourney(4)">
+              <span class="journey-btn-name">Jens Osterhoff</span>
+              <span class="journey-btn-route">GERMANY → US (BERKELEY) → HAMBURG → BERKELEY</span>
+            </button>
+            <button type="button" class="journey-btn" data-journey="5" aria-pressed="false" onclick="selectJourney(5)">
+              <span class="journey-btn-name">Andy Sode Anker</span>
+              <span class="journey-btn-route">WET LAB SYNTHESIS → SYNCHROTRONS → AI &amp; CS</span>
+            </button>
+          </div>
+
+          <div class="observation-well" id="journey-detail" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="coord-label" style="margin-bottom: var(--space-sm);">REPRESENTATIVE DISCIPLINE CROSSOVERS FROM THE TRANSCRIPTS</p>
+        <div class="crossover-table-wrap">
+          <table class="nocturne-table">
+            <thead>
+              <tr>
+                <th>Researcher</th>
+                <th>Starting Domain</th>
+                <th>New Intersection</th>
+                <th>Key Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Robert Karsthof</strong></td>
+                <td>Solid-state physics (NiO crystals)</td>
+                <td>Soft-matter physics (polymers/biomatter)</td>
+                <td class="num-col">2 papers + Editor's Suggestion</td>
+              </tr>
+              <tr>
+                <td><strong>Andy Sode Anker</strong></td>
+                <td>Materials chemistry synthesis</td>
+                <td>Computer science &amp; AI beamline analysis</td>
+                <td class="num-col">50k–100k datasets parsed</td>
+              </tr>
+              <tr>
+                <td><strong>Thorsten Feichtner</strong></td>
+                <td>Classical nano-optics</td>
+                <td>AI-evolved gold antenna geometries</td>
+                <td class="num-col">Outperformed classic shapes</td>
+              </tr>
+              <tr>
+                <td><strong>Jessica Henty-Ridilla</strong></td>
+                <td>Plant actin cytoskeletons</td>
+                <td>Mammalian neurons &amp; profilin mutations</td>
+                <td class="num-col">ALS mechanism modeling</td>
+              </tr>
+              <tr>
+                <td><strong>Pascale Senellart</strong></td>
+                <td>Semiconductor quantum emitters</td>
+                <td>Computer scientists &amp; mathematicians</td>
+                <td class="num-col">Optical quantum computing</td>
+              </tr>
+              <tr>
+                <td><strong>James Armstrong</strong></td>
+                <td>Nanoscience (optical/acoustic traps)</td>
+                <td>Large-scale biological tissue constructs</td>
+                <td class="num-col">Hydrogel cell patterning</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE THREE WISHES -->
+    <section id="sec-wishes" class="story-section reveal-section">
+      <div class="section-head">
+        <p class="coord-label">04 · SYSTEMIC DIAGNOSIS</p>
+        <h2 class="section-title">Asked for three wishes to fix research, scientists converge on <em>funding friction, pace, and fairness</em></h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Near the close of each episode, guests are given a hypothetical genie: <em>"If you had three wishes to improve your research experience, what would you ask for?"</em> Across 24 excerpts in our corpus where guests or roster respondents answered directly—from PhD candidates to senior professors—their wishes rarely focused on personal glory. Instead, they diagnosed structural bottlenecks holding back discovery.
+        </p>
+      </div>
+
+      <div class="wishes-grid">
+        <div class="panel">
+          <p class="coord-label">EXPLICIT WISH THEMES ACROSS 24 TESTIMONIES</p>
+          <p class="stat-note" style="margin: var(--space-xs) 0 var(--space-md);">Click any bar or theme button to inspect the specific scientists and arguments behind it.</p>
+          <div class="observation-well">
+            <div class="chart-well">
+              <canvas id="wishes-chart" aria-label="Frequency of systemic wish themes"></canvas>
+            </div>
+          </div>
+          <div class="wish-pill-row" role="group" aria-label="Select wish theme">
+            <button type="button" class="chip-btn" data-wish="0" aria-pressed="true" onclick="selectWish(0)">Funding &amp; Blue-Sky (10)</button>
+            <button type="button" class="chip-btn" data-wish="1" aria-pressed="false" onclick="selectWish(1)">Work-Life &amp; Pace (8)</button>
+            <button type="button" class="chip-btn" data-wish="2" aria-pressed="false" onclick="selectWish(2)">Equity &amp; Mentorship (8)</button>
+            <button type="button" class="chip-btn" data-wish="3" aria-pressed="false" onclick="selectWish(3)">Less Bureaucracy &amp; Metrics (7)</button>
+            <button type="button" class="chip-btn" data-wish="4" aria-pressed="false" onclick="selectWish(4)">Equipment &amp; Open Access (6)</button>
+            <button type="button" class="chip-btn" data-wish="5" aria-pressed="false" onclick="selectWish(5)">Open Protocols &amp; Colleagues (5)</button>
+          </div>
+        </div>
+
+        <div class="panel" id="wish-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BEYOND EUREKA -->
+    <section id="sec-horizons" class="story-section reveal-section">
+      <div class="section-head">
+        <p class="coord-label">05 · HORIZONS &amp; MOTIVATION</p>
+        <h2 class="section-title">Beyond the "Eureka" moment: chasing the unknown and mentoring who comes next</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          If funding is tight, experiments fail half the time, and paperwork steals lab hours, why do researchers stay? Both the individual transcripts and the synthesis in <em>Horizons in Nanoscience and Materials</em> point to satisfactions that rarely show up in journal impact metrics.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card-wrapper">
+          <div class="panel card-inner">
+            <span class="coord-label">01 · CHASING THE UNKNOWN</span>
+            <h3 class="motivation-title">Reframing frustration as the craft itself</h3>
+            <p class="motivation-body">
+              Mete Atature notes that the public pictures scientists as an encyclopedia of known facts, when in reality they spend most of their lives at the boundary of what is not yet understood. For Peter Sherrell, the purest thrill is waiting two minutes as an electron microscope image renders—becoming the first person in history to see a newly made structure.
+            </p>
+            <div class="motivation-voices">METE ATATURE · PETER SHERRELL · SOFIA FERREIRA TEIXEIRA</div>
+          </div>
+        </div>
+
+        <div class="card-wrapper">
+          <div class="panel card-inner">
+            <span class="coord-label">02 · MENTORING &amp; TEACHING</span>
+            <h3 class="motivation-title">Questions that unsettle the teacher</h3>
+            <p class="motivation-body">
+              Pascale Senellart didn't teach early in her career, then discovered that students constantly ask questions that force a senior researcher to rethink fundamentals. Georgina Zimbitas, a former high-school chemistry and English teacher, insists on teaching in academia to help young scientists stand on their own intellectual ground.
+            </p>
+            <div class="motivation-voices">PASCALE SENELLART · GEORGINA ZIMBITAS · ANDREA ARMANI · FRANCESCA CALEGARI</div>
+          </div>
+        </div>
+
+        <div class="card-wrapper">
+          <div class="panel card-inner">
+            <span class="coord-label">03 · PUBLIC SPARK &amp; IMPACT</span>
+            <h3 class="motivation-title">Science outside the ivory tower</h3>
+            <p class="motivation-body">
+              During the 2020 lockdowns, Jarrett Dillenburger helped hundreds of scientists build Mission Materials Science—home experiments under ten dollars for children aged 7 to 12. Eleonora D'Elia shipped 100 Arduino sensor kits worldwide so undergraduates could run tensile and conductivity labs from home.
+            </p>
+            <div class="motivation-voices">JARRETT DILLENBURGER · ELEONORA D'ELIA · EMMA WILSON · JULIO TERRA</div>
+          </div>
+        </div>
+
+        <div class="card-wrapper">
+          <div class="panel card-inner">
+            <span class="coord-label">04 · THE HUMAN NETWORK</span>
+            <h3 class="motivation-title">Friends built across European and global labs</h3>
+            <p class="motivation-body">
+              Rinaldo Trotta remarks that his favorite part of lab life is working late with the right people—friends who later became professors in different countries and still reunite in June to run experiments together. Antonija Grubisic-Cabo describes a ten-day "kiss exfoliation" sprint in Denmark uniting colleagues flown in from Canada and the UK as a family reunion.
+            </p>
+            <div class="motivation-voices">RINALDO TROTTA · ANTONIJA GRUBISIC-CABO · SAID RODRIGUEZ</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="sources-footer">
+        <span class="coord-label">SOURCES &amp; ATTRIBUTION</span>
+        <p>
+          All profiles, metaphors, trajectories, measurements, and wish counts are drawn directly from the provided corpus: <em>Under the Microscope</em> podcast transcripts (Episodes #1 through #229 on The Science Talk / Real Scientists Nano), <em>A Roster of Nanoscale Materials Researchers</em>, <em>Global Quantum and Nanophysics Researchers' Profiles</em>, <em>Global Science Professionals Directory</em>, <em>Podcast Episode Log and Index</em>, and <em>Horizons in Nanoscience and Materials: Challenges, Discoveries, and Connections</em>.
+        </p>
+        <p>
+          Methodological note on Section 04: Counts represent explicit themes raised in the 24 source excerpts where guests or roster respondents directly answered the "three wishes" or "biggest challenges" prompt; individual researchers frequently voiced more than one theme.
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA: SCALE OBSERVATORY (6 STOPS)
+    // =========================================================================
+    const SCALE_STOPS = [
+      {
+        dim: `0.34 nm (3.4 Ångströms)`,
+        badge: `ATOMIC MONOLAYER`,
+        title: `One-Atom-Thick Graphene Nanotunnels`,
+        who: `Ashok Keerthi · University of Manchester`,
+        probe: `2D Heterostructure Stacking & Molecular Filtration`,
+        summary: `Instead of peeling graphene off the top of graphite, Keerthi's group removes a single layer from the middle of a stacked crystal—leaving behind atomic-scale capillaries just one carbon atom thick (0.34 nm) to study how water and molecules squeeze through.`,
+        svgType: `graphene`
+      },
+      {
+        dim: `1 to 5 nm (~4,000 atoms)`,
+        badge: `MOLECULAR CLUSTERS & QDs`,
+        title: `Gold Nanoclusters, Perovskite Dots & Layered Sheets`,
+        who: `Tim Dreier · Jarrett Dillenburger · Sakiru Abiodun`,
+        probe: `Physical Organic Kinetics & Surface Ligands`,
+        summary: `At 5 nm, a single gold particle holds roughly 4,000 atoms—making atom-by-atom reaction mapping vastly harder than organic chemistry. Dreier proved Au25(SR)18 clusters actually break into single active gold atoms during catalysis, while Dillenburger exfoliates 3-atom-thick layered double hydroxides.`,
+        svgType: `cluster`
+      },
+      {
+        dim: `10 to 100 nm`,
+        badge: `ARTIFICIAL ATOMS & NANOCARRIERS`,
+        title: `Sculpted Quantum Dots & Polymer "Hockey Sticks"`,
+        who: `Pascale Senellart · Rinaldo Trotta · Steve Streets · Elisa Riedo`,
+        probe: `Cryostats (Liquid He), Multi-Axis Strain & NanoFrazor`,
+        summary: `Semiconductor quantum dots bundle ~10,000 atoms that behave as a single artificial atom. Senellart sculpts micro-pillars to steer single photons in one direction; Trotta squeezes dots symmetrically to emit entangled pairs; Streets crafts cylindrical polymer "hockey sticks" to carry DNA/mRNA cargo; Riedo sculpts 3D icons at nanoscale precision.`,
+        svgType: `qdot`
+      },
+      {
+        dim: `0.5 to 500 nm`,
+        badge: `SYNCHROTRON SCATTERING`,
+        title: `Small-Angle X-Ray Scattering (SAXS) & Catalysts`,
+        who: `Susi Seibt · Brian R. Pauw · Rebecca Pittkowski · Andy Sode Anker`,
+        probe: `Synchrotron Beamlines ("Science Donut") & AI Analysis`,
+        summary: `SAXS spans the entire classical nanoscale window from 0.5 to 500 nm. At synchrotron rings, beamline scientists probe hydrogen-splitting nanoparticle catalysts, aging battery electrodes, and lipid lattices in the Eureka Prize-winning "malaria milkshake" for infant drug delivery—generating up to 100,000 datasets per project.`,
+        svgType: `saxs`
+      },
+      {
+        dim: `150 GPa & 1,000–2,000 °C`,
+        badge: `EXTREME LATTICE ENGINEERING`,
+        title: `Diamond Version 2 & High-Temperature Metamaterials`,
+        who: `Jodie Bradby · Jose L. Ocana-Pujol · Claire Dancer · Ipek Efe`,
+        probe: `Diamond Anvil Cells, Focused Ion Beams (FIB) & Low-T Sintering`,
+        summary: `By applying extreme pressure, Bradby rearranges fully coordinated carbon atoms toward "diamond version 2" with 150 GPa hardness (vs. 100 GPa standard diamond). Meanwhile, Ocana-Pujol tests optical metamaterials at 1,000–2,000 °C, and Dancer lowers ceramic sintering below polymer/metal melting points for solid-state batteries.`,
+        svgType: `extreme`
+      },
+      {
+        dim: `1 picosecond & Truck-Scale`,
+        badge: `ULTRAFAST & MINIATURIZED BEAMLINES`,
+        title: `Picosecond Neutron Probes & Laser-Plasma Accelerators`,
+        who: `Johanna K. Jochum · Chris W. Nicholson · Jens Osterhoff · Matthew Jewell`,
+        probe: `Counter-Coil Spin Echo, Ultrafast ARPES & High-Intensity Lasers`,
+        summary: `Using counter-wound coils to subtract magnetic fields without losing neutrons, Jochum pushed time resolution three orders of magnitude from 1 ns down to 1 ps. Nicholson films "electron movies" across femtosecond steps, and Osterhoff shrinks kilometer-scale particle accelerators with lasers and plasma toward mobile cancer-therapy trucks.`,
+        svgType: `plasma`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: RESEARCHER ARCHIVE (48 PROFILES)
+    // =========================================================================
+    const RESEARCHERS = [
+      {
+        name: `Pascale Senellart`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Research Director, C2N (CNRS / Paris-Saclay) & École Polytechnique`,
+        focus: `Sculpting semiconductor quantum dots (~10,000 atoms acting as one artificial atom) inside micro-optoelectronic structures to force single photons to emit in a single chosen direction.`,
+        analogy: `Unlike trapping isolated atoms in vacuum, quantum dots let you sculpt matter in a cleanroom—and she now collaborates with computer scientists and mathematicians to turn emitters into optical quantum computers.`,
+        human: `Wishes for a slower research rhythm ("we always rush"), trust-based funding with fewer admin tasks, and more women in physics—noting a gender-balanced group transformed her lab atmosphere.`
+      },
+      {
+        name: `Rinaldo Trotta`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Associate Professor & Head of Nanophotonics, Sapienza University of Rome`,
+        focus: `Applying simultaneous strain, electric, and magnetic fields to restore symmetry to arbitrary quantum dots so they emit high-quality entangled photon pairs on demand for campus-wide quantum teleportation.`,
+        analogy: `Quantum dots naturally lack spherical symmetry; researchers once wrote papers calling on-demand entanglement a "misconception" until multi-axis stretching forced the dots into symmetry.`,
+        human: `Built labs from empty rooms in both Linz and Rome; cherishes lifelong lab friends who became professors abroad and still reunite each June to run experiments together.`
+      },
+      {
+        name: `Mete Atature`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Professor of Physics, University of Cambridge`,
+        focus: `Investigating single photon, electron, and nuclear spin interactions inside diamond and stacked 2D materials for quantum networks and nanoscale quantum sensors.`,
+        analogy: `Calls this light-matter coupling a "Quantum Cèilidh"—a synchronized dance of photons and spins inside solid crystals rather than empty vacuum.`,
+        human: `Pushes back against viewing science as a fixed encyclopedia: scientists spend most of their time with the unknown, and apparent frustration is simply the joy of chasing it together.`
+      },
+      {
+        name: `Armando Rastelli`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Professor, Johannes Kepler University (JKU) Linz · QuanTour & QuantA`,
+        focus: `Growing relaxed semiconductor quantum dots for secure quantum communication and leading Austria's Cluster of Excellence (QuantA) and the European QuanTour light-source relay.`,
+        analogy: `Demonstrated a semiconductor quantum-light source traveling from Berlin to Linz and across Europe back to Berlin to establish the first standardized cross-lab measurement protocol.`,
+        human: `Celebrated QuanTour handovers at the Linz railway station with PhD students, sticker ceremonies, and visiting colleagues.`
+      },
+      {
+        name: `Tobias Heindel`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Quantum Photonics Group Leader, TU Berlin`,
+        focus: `Semiconductor quantum-light sources, Berlin quantum ecosystem, and technical checks at PTB Berlin for the QuanTour project.`,
+        analogy: `Combines open Twitter outreach (@realscientists_nano takeover) with lab-bench hardware tours, "Physics & Pizza" evenings, and PhD defense cap-crafting traditions.`,
+        human: `Highlights daily life balancing middle-school/Kita drop-offs with kicking off pan-European quantum hardware comparisons.`
+      },
+      {
+        name: `Carlos Anton Solanas`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Quantum Optics Researcher · QuanTour Collaborator`,
+        focus: `Single-photon emission experiments cooled via liquid helium or closed-cycle thermodynamic cryostats to keep energy use low and operation practical.`,
+        analogy: `Contrasts open liquid-helium cooling passes with closed-cycle helium fridges that recirculate gas continuously with lower energy consumption.`,
+        human: `Stresses international collaboration networks and wishes for unlimited funding, less bureaucracy, and coffee sponsorship for happy scientists.`
+      },
+      {
+        name: `Nika Akopian`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Quantum Photonics Group Leader`,
+        focus: `Multi-qubit devices with photonic interfaces supporting both Quantum Key Distribution (QKD) and distributed entanglement across remote network nodes.`,
+        analogy: `Distinguishes send-receive QKD photons from true distributed entanglement where manipulating a node in Mannheim instantaneously reflects at a remote node in Copenhagen.`,
+        human: `Treasures the freedom to create and choose the next fundamental scientific question—provided funding is secured.`
+      },
+      {
+        name: `Anna Musial`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Quantum Dot Spectroscopy Researcher (Wrocław / QuanTour)`,
+        focus: `Characterizing single-photon quantum dots grown by partner teams and feeding back exact material-engineering adjustments for QuanTour.`,
+        analogy: `Keeps an office multilingual "word of the day" board with Turkish and Polish colleagues in Germany while PhD students capture real "blooper" lab photos.`,
+        human: `Advocates shielding lab time from administrative overload: "They're called a scientist for a reason—they are supposed to do science."`
+      },
+      {
+        name: `George Mihailescu`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Quantum Thermodynamics PhD Researcher`,
+        focus: `Using a quantum system as an ultra-precise thermometer to probe another quantum sample inside tightly restricted temperature windows.`,
+        analogy: `Like sticking a glass mercury thermometer into a sample and waiting over coffee for thermal equilibrium—except quantum probes achieve the highest theoretically possible precision.`,
+        human: `Celebrated his very first PhD project becoming a centerpiece of quantum thermometry.`
+      },
+      {
+        name: `Said Rodriguez`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Optics & Photonics Researcher`,
+        focus: `Studying broadband stochastic resonance of light and memory effects in nonlinear optical cavities for enhanced energy harvesting.`,
+        analogy: `Placed a tiny drop of macadamia or olive oil between two mirrors—producing such quirky, rich physics that a Spanish olive-oil producer shipped bottles for lab testing.`,
+        human: `Says the greatest perk of science is being surrounded by creative, curiosity-driven colleagues (plus extra olive oil for salads).`
+      },
+      {
+        name: `Michele Celebrano`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Nonlinear Nano-Optics Researcher`,
+        focus: `Fusing nanoscale nonlinear optics into flat intelligent metasurfaces where photons interact with and steer other photons.`,
+        analogy: `Envisions a flat material—just a millionth of a millimeter thick—that acts like a traffic director allowing photons to talk to each other and decide where to go.`,
+        human: `Pushes for miniaturized devices that meet real industrial demand.`
+      },
+      {
+        name: `Thorsten Feichtner`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Nano-Antennas Researcher (Moving to Politecnico di Milano, Marie Curie)`,
+        focus: `Pairing artificial intelligence optimization with gold nanostructuring to discover unconventional optical nano-antennas for ultrafast switching.`,
+        analogy: `Fed an AI-generated script into a fabrication machine to sculpt gold antennas of shapes never drawn by human engineers—and discovered they outperformed classical designs.`,
+        human: `Looks forward to 18 months in Milan with short-pulse lasers, new collaborators, and white wine.`
+      },
+      {
+        name: `Sofia Ferreira Teixeira`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Spintronics & Topological Materials Researcher`,
+        focus: `Combining electrical charge, magnetic properties, and electron spin currents in spintronic devices to make phones faster; early work modeled car thermoelectric devices.`,
+        analogy: `Compares the moment crystal-orientation simulations finally fit together to the adrenaline rush of a roller coaster—an addiction to understanding the world.`,
+        human: `Credits an undergraduate supervisor who pushed her to publish early and build resilience against science's inevitable paper and grant rejections.`
+      },
+      {
+        name: `Sara Hernandez Mejias`,
+        domain: `quantum`,
+        domainLabel: `Quantum & Optics`,
+        role: `Ultrafast Laser Spectroscopy Researcher`,
+        focus: `Shining femtosecond lasers onto aromatic organic dyes (BODIPY and pyrene) and tuning their excited-state decay pathways with engineered proteins.`,
+        analogy: `Excites ring-shaped dye molecules with laser pulses and watches where the light energy goes—into electrons or lower-energy photons—step by femtosecond step.`,
+        human: `Wishes for a broader scientific network and stable funding.`
+      },
+      {
+        name: `Ashok Keerthi`,
+        domain: `twod`,
+        domainLabel: `2D & Surfaces`,
+        role: `Presidential Fellow, University of Manchester`,
+        focus: `Fabricating atomic-scale 2D capillaries by sandwiching graphene ribbons as spacers between top and bottom 2D crystals to study molecular filtration.`,
+        analogy: `Instead of peeling a single graphene sheet off the top of graphite, he carves a one-atom-thick tunnel (3.4 Ångströms) straight out of the middle of the crystal stack.`,
+        human: `Explains that a UK Presidential Fellow is a research-focused assistant professor role in the birthplace of graphene.`
+      },
+      {
+        name: `Jarrett Dillenburger`,
+        domain: `twod`,
+        domainLabel: `2D & Surfaces`,
+        role: `Graduate Researcher, University of Pennsylvania`,
+        focus: `Exfoliation, functionalization, and thermochemistry of layered inorganic solids—specifically double-layered hydroxides with positively charged sheets.`,
+        analogy: `Calls 2D materials "Lasagna á la Nano": 2+ and 3+ metal hydroxide sheets form the pasta, while exchangeable anions (carbonates, nitrates, chlorides) and water serve as the sauce.`,
+        human: `Co-created Mission Materials Science during the pandemic—free online science kits costing under $10 so kids aged 7–12 anywhere can explore materials at home.`
+      },
+      {
+        name: `Antonija Grubisic-Cabo`,
+        domain: `twod`,
+        domainLabel: `2D & Surfaces`,
+        role: `Sector Plan Tenure-Track Professor (Netherlands; formerly KTH Sweden & Denmark)`,
+        focus: `Using photoemission spectroscopy to map and laser-excite the electronic band structures of atomically thin 2D quantum materials.`,
+        analogy: `Teamed up with friends flown in from Canada and the UK for a 10-day sprint doing "kiss exfoliation"—smooshing gold, silver, and germanium onto crystals—and earlier peeled graphene off expensive iridium using "chemistry magic."`,
+        human: `Says wearing all the hats of a professor (lab work, teaching, grants, papers) is wild, but international friends make the lab feel like home.`
+      },
+      {
+        name: `El-Abed Haidar`,
+        domain: `twod`,
+        domainLabel: `2D & Surfaces`,
+        role: `Computational 2D Materials Researcher`,
+        focus: `Theoretical modeling of twisted 2D materials and graphene systems.`,
+        analogy: `Wishes his theory group had its own experimental lab like MIT or Oxford where they could physically put graphene down, twist it, and test predictions immediately.`,
+        human: `Wishes for more unhurried research time away from paper-publishing pressure, an experimental lab, and a great postdoc.`
+      },
+      {
+        name: `Andres`,
+        domain: `twod`,
+        domainLabel: `2D & Surfaces`,
+        role: `Tenured 2D Materials & Strain Researcher`,
+        focus: `Stretching atomically thin 2D materials to tune electronic behavior beyond simple on/off switching.`,
+        analogy: `Argues that once tenured, researchers have a duty to care about advancing the whole community's science rather than their own citation count.`,
+        human: `Identifies CMOS integration and the "reproducibility crisis" (incomplete experimental protocols in papers) as the field's urgent challenges.`
+      },
+      {
+        name: `Julien Barrier`,
+        domain: `twod`,
+        domainLabel: `2D & Surfaces`,
+        role: `EPSRC Fellow, University of Manchester (Prof. Andre Geim's Group)`,
+        focus: `Mesoscopic quantum transport in graphene transistors inside a dilution refrigerator, plus earlier SLAC work on halide perovskite phase transitions.`,
+        analogy: `Trained at ESPCI Paris in Paul Langevin and Pierre-Gilles de Gennes's hands-on lab tradition—atypical in France's theory-heavy system—and dedicated his PhD to caring for a dilution fridge.`,
+        human: `Used phase transitions in perovskite alloys to measure thin-film heterogeneity at length scales previously inaccessible.`
+      },
+      {
+        name: `Pablo Ares`,
+        domain: `twod`,
+        domainLabel: `2D & Surfaces`,
+        role: `Assistant Professor, Autonomous University of Madrid`,
+        focus: `Customizing Atomic Force Microscopy (AFM) techniques and using AFM tips to nanomanipulate gold nanowires onto 2D substrates into nano-electrodes.`,
+        analogy: `Refuses to be constrained by commercial instruments—modifying AFMs to nudge 1D gold wires together until they spontaneously assemble.`,
+        human: `Spent over a decade in a small R&D company doing side research for fun before transitioning full-time into academia.`
+      },
+      {
+        name: `Karyn Jarvis`,
+        domain: `twod`,
+        domainLabel: `2D & Surfaces`,
+        role: `Senior Research Engineer, Swinburne University of Technology (Melbourne)`,
+        focus: `Surface modification and plasma polymerization to deposit nanometer-thin functional coatings for anti-reflective lenses, solar cells, drug delivery, and antibacterial interfaces.`,
+        analogy: `Points to the green-tinted anti-reflective coating on eyeglasses: invisible to the wearer, yet a few nanometers on the surface completely change how light interacts.`,
+        human: `Manages an open-access Australian National Fabrication Facility where academic and industrial users share deposition tools.`
+      },
+      {
+        name: `Rebecca Pittkowski`,
+        domain: `energy`,
+        domainLabel: `Energy & Catalysts`,
+        role: `Postdoctoral Researcher, University of Copenhagen (also Bern & Prague)`,
+        focus: `Synthesizing nanoparticle electrocatalysts to boost green hydrogen production from water and fuel-cell conversion, probed with synchrotron X-rays.`,
+        analogy: `Coats electrodes with nanoparticles to maximize reaction surface area—and reminds listeners via vowels: Anode = Oxidation, Cathode = Reduction.`,
+        human: `Defended her Prague PhD during a 2020 lockdown and now splits a postdoc across PIs in Switzerland and Denmark while traveling to European synchrotrons.`
+      },
+      {
+        name: `William Brant`,
+        domain: `energy`,
+        domainLabel: `Energy & Catalysts`,
+        role: `Assistant Professor, Uppsala University (PhD UNSW Australia)`,
+        focus: `Using X-ray and neutron diffraction to watch lithium conductors and Prussian white sodium-battery cathodes change atomic structure in real time during charge/discharge.`,
+        analogy: `Chose research over a teaching offer after asking himself: "If I never look at another crystal structure again, how would I feel?"—and felt genuinely sad.`,
+        human: `Co-patented a low-cost Prussian white synthesis method for sodium batteries and launched a spin-off company.`
+      },
+      {
+        name: `Anastasiia Mikheenkova`,
+        domain: `energy`,
+        domainLabel: `Energy & Catalysts`,
+        role: `Battery Materials PhD Researcher (Sweden)`,
+        focus: `Dissecting aged electric-vehicle battery cells to study positive electrodes across electrode, particle, and atomistic levels using SEM, XRD, and X-ray absorption spectroscopy.`,
+        analogy: `Jokes that she "destroys things for a living"—tearing open aged cells to map how specific compounds degrade under real driving conditions.`,
+        human: `Got hooked on experimental lab work from her very first year of undergraduate studies.`
+      },
+      {
+        name: `Kerstin Neuhaus`,
+        domain: `energy`,
+        domainLabel: `Energy & Catalysts`,
+        role: `Battery & Fuel Cell Interfaces Researcher`,
+        focus: `Adapting Kelvin probe force microscopy (KPFM) to map surface electrical potentials across ceramic grain boundaries and composite electrolyte interfaces for hybrid and EV batteries.`,
+        analogy: `Zooms in on microscopic grain boundaries—the seams between ceramic crystals—which can either slam the brakes on lithium ions or act as expressways.`,
+        human: `Also took on the challenge of establishing a new graduate school to mentor upcoming researchers.`
+      },
+      {
+        name: `Claire Dancer`,
+        domain: `energy`,
+        domainLabel: `Energy & Catalysts`,
+        role: `Ceramics & Solid-State Battery Researcher`,
+        focus: `Developing low-temperature ceramic densification methods so solid-state battery electrolytes can sinter without melting aluminum current collectors or polymers.`,
+        analogy: `Traditional ceramic firing tops 1,000 °C—destroying adjacent battery metals and plastics—so her toolbox pushes sintering temperatures dramatically downward.`,
+        human: `On a personal mission to educate the public that ceramics go far beyond coffee mugs and plates.`
+      },
+      {
+        name: `Ahmad R. Kirmani`,
+        domain: `energy`,
+        domainLabel: `Energy & Catalysts`,
+        role: `Postdoctoral Researcher, NREL (Colorado, US)`,
+        focus: `Bridging the "lab-to-fab" scale-up of ink-based perovskite solar cells and testing radiation-matter interactions to ready perovskite photovoltaics for Space.`,
+        analogy: `Zoomed out from PhD nanocrystals to bulk thin-film perovskites—demonstrating scalable ambient fabrication of nanocrystal solar cells (2018) and metal-oxide transistors (2020).`,
+        human: `Advises young scientists to live at field interfaces ("interface is the discovery") and use quiet periods like lockdowns to finish writing old papers.`
+      },
+      {
+        name: `Dimos Katsis`,
+        domain: `energy`,
+        domainLabel: `Energy & Catalysts`,
+        role: `Wide-Bandgap Power Electronics & Materials Engineer`,
+        focus: `Designing high-voltage (800 V EV) semiconductor packaging, two-part cross-linked encapsulants to block arcing and external metal dendrites, and sensors for Moon poles and icy moons.`,
+        analogy: `Warns that external metal "dendrites" (Greek for tree branches) can grow across battery terminals outside a pack—and notes electric aircraft face a steep 4-to-1 battery weight penalty.`,
+        human: `Describes engineering's worldview—seeing things you want to fix to make the world better—as both a blessing and a curse.`
+      },
+      {
+        name: `Ipek Efe`,
+        domain: `energy`,
+        domainLabel: `Energy & Catalysts`,
+        role: `Ferroelectric Metal Oxides Researcher`,
+        focus: `Engineering multifunctional ceramic oxides such as bismuth ferrite and PZT that simultaneously couple mechanical pressure, electric polarization, light, and heat.`,
+        analogy: `Every ferroelectric is also piezoelectric, pyroelectric, and photovoltaic—packing mechanical, thermal, solar, and electrical superpowers into one crystal lattice.`,
+        human: `Swaps metallic cations inside oxygen-shared lattices to tune multiple coupled properties at once.`
+      },
+      {
+        name: `Julio Terra`,
+        domain: `energy`,
+        domainLabel: `Energy & Catalysts`,
+        role: `Green Chemistry Postdoctoral Researcher (Switzerland)`,
+        focus: `Using mesoporous silica—nanoscopic cylindrical channels barely wider than single molecules—to run cleaner catalytic reactions.`,
+        analogy: `Imagines mesoporous silica as bundles of microscopic drinking straws where chemistry inside the tiny straw behaves completely differently from chemistry on the outside wall.`,
+        human: `Driven by green chemistry to make industrial synthesis more sustainable.`
+      },
+      {
+        name: `Chris Bowen`,
+        domain: `energy`,
+        domainLabel: `Energy & Catalysts`,
+        role: `Professor of Materials, University of Bath`,
+        focus: `Developing ferroelectric, piezoelectric, and pyroelectric ceramic-polymer composites to harvest ambient vibrations and waste heat for low-power wireless sensors.`,
+        analogy: `Picked materials science because he liked chemistry without specializing—and was terrible at titration!`,
+        human: `Wishes for less reliance on metrics and more focus on quality, kind collaborators, and enjoying research.`
+      },
+      {
+        name: `Steve Streets`,
+        domain: `bio`,
+        domainLabel: `Bio & Medicine`,
+        role: `Polymer Nanomedicine Researcher, University of Victoria (Canada; PhD Bristol)`,
+        focus: `Synthesizing cylindrical polymer "nano hockey sticks" functionalized to carry DNA and mRNA cargo past biological barriers such as brain tissue.`,
+        analogy: `Trained as a synthetic chemist but learned cell biology himself—turning polymer chemistry toward CRISPR/nucleic acid delivery challenges.`,
+        human: `Critiques grant lotteries with <1% odds and cites an Australian finding that administering competitive grants cost more than the money distributed.`
+      },
+      {
+        name: `Sean Allen`,
+        domain: `bio`,
+        domainLabel: `Bio & Medicine`,
+        role: `Nanomedicine & Microfluidics Researcher`,
+        focus: `Scaling up amphiphilic polymer nanoparticles for cancer and atherosclerosis delivery using continuous-flow flash nanoprecipitation mixers.`,
+        analogy: `Replaced slow glass-film solvent dripping with two colliding solvent jets inside a microfluidic chamber (~1 mL/s, 60 mL/min)—scaling nanoparticle production from mouse doses toward human scale.`,
+        human: `Hopes to teach courses bridging life sciences and nanomaterials—grounding understanding by explaining it to students.`
+      },
+      {
+        name: `Olivia Geneus`,
+        domain: `bio`,
+        domainLabel: `Bio & Medicine`,
+        role: `Theranostic Nanoparticles PhD Candidate`,
+        focus: `Building biodegradable cancer nanoparticles loaded with gadolinium contrast agents for simultaneous imaging and therapy, tested via MTT biocompatibility assays.`,
+        analogy: `Calls her work "Uber at the Nanoscale"—with clearance and non-toxicity as the first non-negotiable hurdle before harsh metals ever enter a human body.`,
+        human: `Wishes for a budget-free lab to buy a fluorescent microplate reader and an industry internship between year-round grad-school quarters.`
+      },
+      {
+        name: `James Armstrong`,
+        domain: `bio`,
+        domainLabel: `Bio & Medicine`,
+        role: `Acoustic Tissue Engineering Researcher`,
+        focus: `Applying optical trapping, acoustic trapping, and nanoparticles to organize cells and growth factors into patterned arrays inside hydrogels.`,
+        analogy: `Uses sound waves and nanoscience tools to "make cells dance" into structured 3D biological tissues.`,
+        human: `Only pursues projects that feel simultaneously interesting, fun, and clinically useful.`
+      },
+      {
+        name: `Jessica Henty-Ridilla`,
+        domain: `bio`,
+        domainLabel: `Bio & Medicine`,
+        role: `Neurobiology & Cytoskeleton Group Leader`,
+        focus: `Imaging how actin, microtubules, and the regulatory protein profilin coordinate inside neurons—and how profilin mutations cause ALS.`,
+        analogy: `Switched from plant research to neurons because proteins share universal architectures across model systems, giving an outsider's fresh perspective on neurodegenerative disease.`,
+        human: `Celebrates bringing tools from one biological kingdom into another.`
+      },
+      {
+        name: `Emma Wilson`,
+        domain: `bio`,
+        domainLabel: `Bio & Medicine`,
+        role: `Nanodiamonds & Diagnostics Researcher (Melbourne)`,
+        focus: `Room-temperature HIV DNA stabilization for low-resource diagnostic labs, rapid COVID-19 diagnostics, and nanodiamond biotechnology.`,
+        analogy: `Once told in high school she wasn't smart because she asked "why" too much—became a chef, built resilience, and returned to thrive in biotech and genetics.`,
+        human: `Driven by community impact, especially diagnostic tools usable without stable cold-chain infrastructure.`
+      },
+      {
+        name: `Andrew Care`,
+        domain: `bio`,
+        domainLabel: `Bio & Medicine`,
+        role: `Group Leader & Chancellor's Research Fellow, UTS Sydney (from New Zealand)`,
+        focus: `Genetically reprogramming naturally occurring bacterial protein organelles (protein nanoparticles) to perform photodynamic cancer therapy in vitro.`,
+        analogy: `Started in animal vaccine production and biofuels before engineering nature's own protein cages for targeted nanomedicine.`,
+        human: `Published his independent group's milestone first paper engineering bacterial organelles.`
+      },
+      {
+        name: `Izzy Jayasinghe`,
+        domain: `bio`,
+        domainLabel: `Bio & Medicine`,
+        role: `Super-Resolution Microscopy Researcher`,
+        focus: `Single-molecule fluorescence imaging of individual biological proteins using photo-activated and DNA-tethered optical probes.`,
+        analogy: `Pushes optical resolution down to single proteins—while building open-source microscope designs so expensive hardware stops locking out talented researchers in underfunded institutes.`,
+        human: `Champions open-source instrumentation to democratize global scientific talent.`
+      },
+      {
+        name: `Kerstin Göpfrich`,
+        domain: `bio`,
+        domainLabel: `Bio & Medicine`,
+        role: `DNA Origami & Synthetic Cells Group Leader`,
+        focus: `Assembling synthetic cellular machinery using DNA origami and bottom-up biophysics.`,
+        analogy: `Treats DNA not just as genetic code, but as programmable nanoscale building material for synthetic cells.`,
+        human: `Wishes for public post-publication paper commenting, open protocol sharing, and peer-to-peer feedback sessions where group leaders sit in each other's seminars.`
+      },
+      {
+        name: `Jens Osterhoff`,
+        domain: `tools`,
+        domainLabel: `Tools, AI & Extremes`,
+        role: `Laser-Plasma Accelerator Group Leader, Berkeley Lab (formerly DESY Hamburg)`,
+        focus: `Using high-intensity lasers and plasma waves to miniaturize kilometer-scale electron accelerators down toward mobile, truck-sized platforms.`,
+        analogy: `Envisions bringing cancer-therapy particle accelerators out of wealthy fixed hospitals and driving them on trucks to underserved regions.`,
+        human: `Loves Bay Area science and life, though he still misses good German bread.`
+      },
+      {
+        name: `Andy Sode Anker`,
+        domain: `tools`,
+        domainLabel: `Tools, AI & Extremes`,
+        role: `AI & Nanoscience PhD Researcher, University of Copenhagen`,
+        focus: `Applying machine learning with computer-science collaborators to analyze 50,000–100,000 synchrotron X-ray scattering datasets per nanomaterial study.`,
+        analogy: `Admits he was "too clumsy and impatient" for wet-lab synthesis—so he pivoted to synchrotron beamlines and programming to let AI decode the flood of data.`,
+        human: `Shows how honest self-awareness of lab strengths can launch an interdisciplinary niche.`
+      },
+      {
+        name: `Jodie Bradby`,
+        domain: `tools`,
+        domainLabel: `Tools, AI & Extremes`,
+        role: `High-Pressure Physics Researcher (ANU)`,
+        focus: `Squishing carbon and silicon under extreme pressures to create new crystal phases—targeting 150 GPa "diamond version 2" hardness.`,
+        analogy: `Your pencil graphite, diamond ring, and phone's silicon chip all share elemental building rules—she rearranges atoms while keeping every carbon atom bonded to "four friends."`,
+        human: `Fascinated by turning everyday diamond-cubic silicon into entirely new crystal phases.`
+      },
+      {
+        name: `Johanna K. Jochum`,
+        domain: `tools`,
+        domainLabel: `Tools, AI & Extremes`,
+        role: `Neutron Spin-Echo Researcher`,
+        focus: `Adding counter-wound magnetic coils to subtract field strength without losing neutrons, extending spin-echo measurements from 1 nanosecond down to 1 picosecond.`,
+        analogy: `Compares a 3-orders-of-magnitude leap in measurable speed to finally getting her mathematical footing on a technical paper she is deeply proud of.`,
+        human: `Believes online conferences cut flight emissions, yet science still needs real-life coffee chats and conference dinners where collaborations are born.`
+      },
+      {
+        name: `Chris W. Nicholson`,
+        domain: `tools`,
+        domainLabel: `Tools, AI & Extremes`,
+        role: `Group Leader, Fritz Haber Institute (Berlin; PhD Berlin, Postdoc Fribourg)`,
+        focus: `Ultrafast time-resolved photoemission spectroscopy of single-atom nanowires undergoing metal-to-insulator phase transitions.`,
+        analogy: `Excite electrons with an ultrafast laser like firing a starting pistol, then snap consecutive portraits to stitch together a dynamic "electron movie."`,
+        human: `Built his PhD laser/ultra-high-vacuum setup from the ground up alongside a fellow student—and genuinely loves the writing phase of science.`
+      },
+      {
+        name: `Elisa Riedo`,
+        domain: `tools`,
+        domainLabel: `Tools, AI & Extremes`,
+        role: `3D Nanopatterning Researcher (NanoFrazor)`,
+        focus: `Using thermal scanning probe lithography (NanoFrazor) and 10-tip parallel arrays to sculpt 3D nanostructures with atomic precision and simultaneous in-situ imaging.`,
+        analogy: `Works like a nanoscale 3D printer with an instant camera—capable of carving nanoscale Mona Lisas or portraits while watching the image form live.`,
+        human: `Collaborates closely with Heidelberg Instruments engineers and highlights lab members' daily voices.`
+      },
+      {
+        name: `Susi Seibt`,
+        domain: `tools`,
+        domainLabel: `Tools, AI & Extremes`,
+        role: `SAXS Beamline Scientist ("Aussie Science Donut")`,
+        focus: `Operating synchrotron small-angle X-ray scattering (0.5–500 nm) across hundreds of visiting projects, including the Eureka Prize-winning "malaria milkshake" lipid study.`,
+        analogy: `Left solo bench work to stand at the "science donut" daily—turning her physical-chemistry math background into a hub for applied discoveries.`,
+        human: `Celebrates how milk lipases forming crystalline lattices can deliver malaria drugs to infants in Africa.`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: MOBILITY & CROSSOVER TRAJECTORIES
+    // =========================================================================
+    const JOURNEYS = [
+      {
+        name: `Ahmad R. Kirmani`,
+        tagline: `Lab-to-Fab Perovskites for Earth & Space`,
+        summary: `Transitioned from undergraduate physics in India into materials science and solution-processed solar cells, steadily shifting from nanocrystals to bulk perovskite radiation testing for Space.`,
+        stops: [
+          { place: `Aligarh, India`, note: `BSc in Physics at Aligarh Muslim University.` },
+          { place: `KAUST, Saudi Arabia`, note: `2011 PhD cohort; helped build a brand-new lab and scaled nanocrystal solar cells.` },
+          { place: `NIST, United States`, note: `Postdoc pivoting to structure-transport physics in thin-film electronics.` },
+          { place: `NREL, Colorado`, note: `Preparing perovskite photovoltaics to survive space radiation beyond Earth.` }
+        ]
+      },
+      {
+        name: `Antonija Grubisic-Cabo`,
+        tagline: `2D Quantum Materials & "Kiss Exfoliation"`,
+        summary: `Moved across four European research cultures while probing atomically thin crystals with photoemission spectroscopy and laser excitation.`,
+        stops: [
+          { place: `Croatia`, note: `Started her scientific journey before seeking specialized 2D physics labs abroad.` },
+          { place: `Denmark`, note: `PhD growing graphene on iridium and teaming with chemists to peel it onto silicon.` },
+          { place: `KTH, Sweden`, note: `Postdoc studying 2D quantum materials; reunited with old friends for 10-day "kiss exfoliation" sprints.` },
+          { place: `Netherlands`, note: `Secured a Dutch Sector Plan tenure-track professorship strengthening quantum/2D fields.` }
+        ]
+      },
+      {
+        name: `Rebecca Pittkowski`,
+        tagline: `Jointly Supervised Catalysis Across Europe`,
+        summary: `Built a career around European synchrotron light sources—studying electrocatalysts that split water into hydrogen and power fuel cells.`,
+        stops: [
+          { place: `Dresden, Germany`, note: `Studied Chemistry in her home country.` },
+          { place: `Prague, Czechia`, note: `Marie Curie International Training Network PhD (2017–2020), defending in a Covid lockdown.` },
+          { place: `Bern, Switzerland`, note: `First 6 months of a dual-PI postdoc center studying catalyst structure.` },
+          { place: `Copenhagen, Denmark`, note: `Current University of Copenhagen base with regular synchrotron campaigns across Europe.` }
+        ]
+      },
+      {
+        name: `Rinaldo Trotta`,
+        tagline: `Building Nanophotonics Labs from Empty Rooms`,
+        summary: `Repeatedly turned bare rooms into state-of-the-art quantum-dot cryostat laboratories across three European countries—creating a tight network of friends who now run groups continent-wide.`,
+        stops: [
+          { place: `Sapienza, Rome`, note: `PhD (2008) and one-year postdoc in experimental nanophotonics.` },
+          { place: `IFW Dresden, Germany`, note: `2010 postdoc and group leader in integrative nanosciences.` },
+          { place: `JKU Linz, Austria`, note: `Founded the Nanophotonics group from empty rooms; Habilitation & Associate Professor.` },
+          { place: `Sapienza, Rome`, note: `2017 ERC grant return; rebuilt labs from scratch for entangled-photon campus networks.` }
+        ]
+      },
+      {
+        name: `Jens Osterhoff`,
+        tagline: `From DESY Hamburg to Berkeley Lab`,
+        summary: `Built a flagship laser-plasma particle acceleration program in Germany before returning to Berkeley Lab to pursue compact, mobile accelerators.`,
+        stops: [
+          { place: `Munich, Germany`, note: `PhD and short postdoc on laser-driven electron acceleration in plasmas.` },
+          { place: `Berkeley Lab, US`, note: `One-year+ postdoc deepening plasma wakefield acceleration expertise.` },
+          { place: `DESY, Hamburg`, note: `First person there working on plasma acceleration; earned tenure in 2013 and grew multiple subgroups.` },
+          { place: `Berkeley Lab, US`, note: `Returned to lead plasma-based acceleration—aiming for truck-portable medical & field machines.` }
+        ]
+      },
+      {
+        name: `Andy Sode Anker`,
+        tagline: `From Wet-Lab Clumsiness to AI Beamlines`,
+        summary: `Rather than forcing himself to stay at the synthesis fume hood, Anker pivoted to large-scale X-ray facilities and computer science—turning a 100,000-file data flood into a PhD specialty.`,
+        stops: [
+          { place: `Synthesis Fume Hood`, note: `First-year bachelor lab work; realized he was too clumsy and impatient for slow wet synthesis.` },
+          { place: `Synchrotron Beamlines`, note: `Switched to scattering experiments—instantly collecting 50,000 to 100,000 datasets on project #1.` },
+          { place: `Python & ML Courses`, note: `Expanded programming skills and discovered machine learning's power for scattering inversion.` },
+          { place: `CS Collaboration, Copenhagen`, note: `3–4 year active partnership with the Department of Computer Science.` }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: THREE WISHES (24 TESTIMONIES)
+    // =========================================================================
+    const WISHES_DATA = [
+      {
+        label: `Stable Funding & Blue-Sky`,
+        short: `Stable Funding`,
+        count: 10,
+        summary: `Ten testimonies target funding instability and hyper-conservative grants—arguing that short-term survival crowds out risky, curiosity-driven "blue sky" ideas.`,
+        voices: [
+          { who: `Steve Streets (Univ. of Victoria)`, text: `Calls for streamlined grant funding: success rates below 1% force thousands of scientists to spend months writing and reviewing rejected proposals. Cites an Australian study showing grant administration cost more than the funds distributed.` },
+          { who: `Tanvir Hussain (Materials Engineering)`, text: `Notes UK applied-impact pressure starves high-risk "blue sky" ideas, and urges less zero-sum funnel competition from PhD to tenure.` },
+          { who: `Carlos Anton Solanas & Sarah Mejias`, text: `Both name stable, unrestricted funding as essential to hiring people, buying equipment, and sustaining group momentum.` },
+          { who: `Pascale Senellart & Ketan Madane`, text: `Ask politicians to trust scientists with stable funding for genuinely new science rather than chasing narrow short-term deliverables.` }
+        ]
+      },
+      {
+        label: `Work-Life Balance & Pace`,
+        short: `Work-Life & Pace`,
+        count: 8,
+        summary: `Eight respondents push back against burnout and the glorification of 24/7 lab culture—arguing that creative thinking requires rest and boundaries.`,
+        voices: [
+          { who: `Irene Suarez-Martinez (Curtin Univ.)`, text: `Wishes people would "stop glorification of working 24/7" and accept that having a part-time schedule, hobbies, and days off without science is healthy and normal.` },
+          { who: `Pascale Senellart (C2N CNRS)`, text: `"Change the rhythm—we always rush—this is not good for us in the long run, both on the science and health side."` },
+          { who: `Ferry Prins (Madrid)`, text: `Wishes for a metaphorical "house in the woods"—unplugged time off so researchers can actually stop and think about their science.` },
+          { who: `Kwasi Kwakwa & El-Abed Haidar`, text: `Kwakwa learned in 2020 to avoid swinging between total burnout and all-day work; Haidar wishes for unhurried time instead of constant publishing pressure.` }
+        ]
+      },
+      {
+        label: `Equity, Diversity & Mentorship`,
+        short: `Equity & Mentorship`,
+        count: 8,
+        summary: `Eight voices highlight unequal access across gender, geography, and career rank—calling for stronger mentorship, graduate pay, and inclusive conferences.`,
+        voices: [
+          { who: `Luis R. De Jesús (Assistant Professor)`, text: `Wishes eminent scholars would step outside their closed circles for coffee with students and early-career scientists—especially those from underrepresented backgrounds.` },
+          { who: `Tim Dreier (Magnetic Nanoparticles)`, text: `Asks for formal management training for mentors, higher pay and benefits for graduate students, and an end to "hero-worship" in science.` },
+          { who: `Svenja Lohmann & Izzy Jayasinghe`, text: `Point out that expensive accelerators and microscopes concentrate breakthroughs in wealthy countries, excluding talent elsewhere.` },
+          { who: `Brian R. Pauw & Pascale Senellart`, text: `Advocate active workplace diversity and more women in physics at every career stage, not just entry level.` }
+        ]
+      },
+      {
+        label: `Less Bureaucracy & Better Metrics`,
+        short: `Less Bureaucracy`,
+        count: 7,
+        summary: `Seven testimonies target administrative drag and paper-count obsession, arguing that metrics distort what researchers actually study.`,
+        voices: [
+          { who: `Anna Musial (Quantum Spectroscopy)`, text: `Protects her time to stay in the lab: "They're called a scientist for a reason—they are supposed to do science," not endless admin.` },
+          { who: `Chris Bowen (University of Bath)`, text: `Wishes for "less reliance on metrics and greater reliance on quality and enjoyment of work."` },
+          { who: `Irene Suarez-Martinez & Brian R. Pauw`, text: `Call for evaluating real scientific impact rather than raw paper counts, and freeing researchers from bureaucratic forms to return to experiments.` }
+        ]
+      },
+      {
+        label: `Equipment, Compute & Open Access`,
+        short: `Equipment & Compute`,
+        count: 6,
+        summary: `Six guests wish for lower barriers to instruments, automation, and supercomputing—from open-source microscopes to robotic sample prep.`,
+        voices: [
+          { who: `Izzy Jayasinghe (Super-Resolution)`, text: `Champions open-source microscope designs to slash hardware costs so talented researchers outside elite institutes can image single molecules.` },
+          { who: `Chris Brewer (Molecular Synthesis)`, text: `Wishes for robotics in chemistry labs to automate repetitive solution prep so postdocs and students can spend their brains on analyzing results.` },
+          { who: `Ketan Madane & Olivia Geneus`, text: `Madane wishes for supercomputer access for fluid simulations; Geneus wishes for budget-free access to a fluorescent microplate reader.` }
+        ]
+      },
+      {
+        label: `Open Protocols & Reproducibility`,
+        short: `Open Protocols`,
+        count: 5,
+        summary: `Five researchers warn that missing protocol details and guarded ideas slow down the entire field—urging open recipes and post-publication dialogue.`,
+        voices: [
+          { who: `Andres (2D Materials)`, text: `Identifies a "crisis of reproducibility" in materials science: too many papers omit critical experimental details and repetition counts.` },
+          { who: `Kerstin Göpfrich (DNA Origami)`, text: `Wishes for open commenting directly on published journal pages, full protocol sharing, and peer-to-peer seminar feedback among group leaders.` },
+          { who: `Laia Castilla i Amoros & Tanvir Hussain`, text: `Laia works toward reliable colloidal "recipes" instead of 2-in-4 synthesis odds; Hussain wishes scientists shared parked ideas freely instead of letting them die in notebooks.` }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let activeDomain = `all`;
+    let searchQuery = ``;
+    let selectedResearcherIdx = 0;
+    let activeWishIdx = 0;
+    let wishesChart = null;
+
+    // =========================================================================
+    // NAVIGATION LANDMARK HELPER
+    // =========================================================================
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    // =========================================================================
+    // SECTION 1: SCALE OBSERVATORY
+    // =========================================================================
+    function buildScaleSvg(type) {
+      const svgNS = `http://www.w3.org/2000/svg`;
+      const svg = document.createElementNS(svgNS, `svg`);
+      svg.setAttribute(`viewBox`, `0 0 320 220`);
+      svg.setAttribute(`aria-hidden`, `true`);
+
+      // Subtle coordinate crosshair grid
+      const grid = `<line x1="20" y1="110" x2="300" y2="110" stroke="var(--outline-variant)" stroke-dasharray="3 4" stroke-width="1" />
+                    <line x1="160" y1="15" x2="160" y2="205" stroke="var(--outline-variant)" stroke-dasharray="3 4" stroke-width="1" />`;
+
+      let art = ``;
+      if (type === `graphene`) {
+        art = `
+          <rect x="40" y="52" width="240" height="16" rx="2" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.5" />
+          <rect x="40" y="152" width="240" height="16" rx="2" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.5" />
+          <rect x="40" y="102" width="68" height="16" rx="2" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1.5" />
+          <rect x="212" y="102" width="68" height="16" rx="2" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1.5" />
+          <line x1="118" y1="110" x2="202" y2="110" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 3" />
+          <circle cx="142" cy="110" r="4" fill="var(--primary)" />
+          <circle cx="164" cy="110" r="4" fill="var(--tertiary)" />
+          <circle cx="182" cy="110" r="4" fill="var(--primary)" />
+          <line x1="160" y1="72" x2="160" y2="148" stroke="var(--on-surface-variant)" stroke-width="1" />
+          <text x="160" y="34" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="11">TOP CRYSTAL LAYER</text>
+          <text x="160" y="192" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono" font-size="11">3.4 Å CAPILLARY GAP</text>
+        `;
+      } else if (type === `cluster`) {
+        const pts = [[160,82],[136,96],[184,96],[148,122],[172,122],[122,118],[198,118],[160,144],[160,108]];
+        const lines = pts.map((p, i) => i < pts.length - 1 ? `<line x1="${p[0]}" y1="${p[1]}" x2="160" y2="108" stroke="var(--outline)" stroke-width="1.2" />` : ``).join(``);
+        const dots = pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === 8 ? 9 : 7}" fill="${i % 2 === 0 ? 'var(--primary)' : 'var(--tertiary)'}" opacity="0.9" />`).join(``);
+        art = `
+          <circle cx="160" cy="110" r="64" fill="none" stroke="var(--outline)" stroke-dasharray="3 4" stroke-width="1.2" />
+          ${lines}${dots}
+          <text x="160" y="32" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono" font-size="11">5 nm GOLD ≈ 4,000 ATOMS</text>
+          <text x="160" y="196" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono" font-size="11">SURFACE LIGAND SHELL</text>
+        `;
+      } else if (type === `qdot`) {
+        art = `
+          <polygon points="105,175 135,55 185,55 215,175" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <ellipse cx="160" cy="115" rx="18" ry="12" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="2" />
+          <path d="M 160 100 L 160 32" stroke="var(--primary)" stroke-width="2.5" />
+          <polygon points="160,24 154,36 166,36" fill="var(--primary)" />
+          <circle cx="160" cy="64" r="4" fill="var(--tertiary)" />
+          <circle cx="160" cy="46" r="4" fill="var(--primary)" />
+          <text x="160" y="196" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="11">DIRECTIONAL PHOTON FUNNEL</text>
+        `;
+      } else if (type === `saxs`) {
+        art = `
+          <line x1="28" y1="110" x2="145" y2="110" stroke="var(--primary)" stroke-width="2.5" />
+          <circle cx="152" cy="110" r="14" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5" />
+          <line x1="166" y1="110" x2="265" y2="62" stroke="var(--tertiary)" stroke-width="1.5" />
+          <line x1="166" y1="110" x2="265" y2="158" stroke="var(--tertiary)" stroke-width="1.5" />
+          <line x1="166" y1="110" x2="265" y2="88" stroke="var(--primary)" stroke-width="1.5" />
+          <line x1="166" y1="110" x2="265" y2="132" stroke="var(--primary)" stroke-width="1.5" />
+          <ellipse cx="268" cy="110" rx="14" ry="54" fill="none" stroke="var(--outline)" stroke-width="1.5" />
+          <ellipse cx="268" cy="110" rx="7" ry="26" fill="none" stroke="var(--primary)" stroke-width="1.5" />
+          <text x="80" y="96" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono" font-size="11">X-RAY BEAM</text>
+          <text x="242" y="192" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="11">0.5–500 nm DETECTOR</text>
+        `;
+      } else if (type === `extreme`) {
+        art = `
+          <polygon points="90,34 230,34 190,88 130,88" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5" />
+          <polygon points="130,132 190,132 230,186 90,186" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5" />
+          <rect x="128" y="96" width="64" height="28" rx="2" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="2" />
+          <line x1="160" y1="16" x2="160" y2="30" stroke="var(--primary)" stroke-width="2" />
+          <line x1="160" y1="204" x2="160" y2="190" stroke="var(--primary)" stroke-width="2" />
+          <text x="160" y="114" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono" font-size="11">150 GPa</text>
+          <text x="160" y="19" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono" font-size="10">DIAMOND ANVIL PRESSURE</text>
+        `;
+      } else {
+        art = `
+          <path d="M 30 110 Q 65 70 100 110 T 170 110 T 240 110 T 295 110" fill="none" stroke="var(--tertiary)" stroke-width="2" />
+          <path d="M 30 110 Q 65 150 100 110 T 170 110 T 240 110 T 295 110" fill="none" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="3 3" />
+          <polygon points="28,103 95,107 95,113 28,117" fill="var(--primary)" opacity="0.85" />
+          <circle cx="155" cy="110" r="6" fill="var(--primary)" />
+          <line x1="162" y1="110" x2="215" y2="110" stroke="var(--primary)" stroke-width="2" />
+          <text x="72" y="88" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono" font-size="10">LASER PULSE</text>
+          <text x="215" y="190" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono" font-size="11">PLASMA WAKE / 1 ps PROBE</text>
+        `;
+      }
+
+      svg.innerHTML = grid + art;
+      return svg;
+    }
+
+    function selectScale(idx) {
+      const item = SCALE_STOPS[idx];
+      if (!item) return;
+
+      const btns = document.querySelectorAll(`.scale-stop`);
+      btns.forEach((b, i) => {
+        b.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      });
+
+      const svgBox = document.getElementById(`scale-svg-container`);
+      if (svgBox) {
+        svgBox.innerHTML = ``;
+        svgBox.appendChild(buildScaleSvg(item.svgType));
+      }
+
+      const readout = document.getElementById(`scale-readout`);
+      if (readout) {
+        readout.innerHTML = `
+          <span class="badge badge-brass">${item.badge}</span>
+          <h3 style="font-family: var(--font-headline); font-weight: 500; font-size: var(--headline-size); line-height: 1.12; margin: 0;">${item.title}</h3>
+          <p style="margin: 0; color: var(--on-surface); line-height: 1.6;">${item.summary}</p>
+          <div class="scale-meta-grid">
+            <div class="meta-cell">
+              <span class="coord-label">CHARACTERISTIC SCALE</span>
+              <span class="meta-val" style="font-family: var(--font-label); color: var(--primary);">${item.dim}</span>
+            </div>
+            <div class="meta-cell">
+              <span class="coord-label">PRIMARY PROBE / METHOD</span>
+              <span class="meta-val">${item.probe}</span>
+            </div>
+          </div>
+          <p class="coord-label" style="margin: 0; color: var(--on-surface-variant);">FEATURED SCIENTISTS: ${item.who}</p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 2: RESEARCHER ARCHIVE EXPLORER
+    // =========================================================================
+    function getFilteredResearchers() {
+      const q = searchQuery.trim().toLowerCase();
+      return RESEARCHERS.filter((r) => {
+        const domainMatch = activeDomain === `all` || r.domain === activeDomain;
+        if (!domainMatch) return false;
+        if (!q) return true;
+        const hay = `${r.name} ${r.role} ${r.domainLabel} ${r.focus} ${r.analogy} ${r.human}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderArchive() {
+      const listEl = document.getElementById(`researcher-list`);
+      const countEl = document.getElementById(`archive-count`);
+      const detailEl = document.getElementById(`archive-detail`);
+      if (!listEl || !countEl || !detailEl) return;
+
+      const filtered = getFilteredResearchers();
+      countEl.textContent = `SHOWING ${filtered.length} OF ${RESEARCHERS.length} RESEARCHERS`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <p>No researchers match "${searchQuery.replace(/</g, `&lt;`)}" in this domain filter.</p>
+            <button type="button" class="action-btn" onclick="resetArchiveFilters()">Reset filters</button>
+          </div>
+        `;
+        detailEl.innerHTML = `
+          <div class="empty-state">
+            <span class="coord-label">NO MATCH SELECTED</span>
+            <p>Clear your search query or switch back to All domains to inspect researcher profiles.</p>
+            <button type="button" class="action-btn" onclick="resetArchiveFilters()">Show all 48 researchers</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (selectedResearcherIdx >= filtered.length) {
+        selectedResearcherIdx = 0;
+      }
+
+      listEl.innerHTML = filtered.map((r, i) => `
+        <button type="button"
+                class="researcher-row"
+                role="option"
+                aria-selected="${i === selectedResearcherIdx ? `true` : `false`}"
+                onclick="selectResearcher(${i})">
+          <div class="row-main">
+            <span class="row-name">${r.name}</span>
+            <span class="row-inst">${r.role}</span>
+          </div>
+          <span class="row-domain">${r.domainLabel}</span>
+        </button>
+      `).join(``);
+
+      const sel = filtered[selectedResearcherIdx];
+      detailEl.innerHTML = `
+        <div class="dossier-header">
+          <span class="badge">${sel.domainLabel}</span>
+          <h3 class="dossier-name">${sel.name}</h3>
+          <p class="dossier-role">${sel.role}</p>
+        </div>
+        <div class="dossier-block">
+          <span class="coord-label">RESEARCH FOCUS</span>
+          <p>${sel.focus}</p>
+        </div>
+        <div class="dossier-analogy-box">
+          <span class="coord-label">IN OTHER WORDS / KEY BREAKTHROUGH</span>
+          <p>${sel.analogy}</p>
+        </div>
+        <div class="dossier-block">
+          <span class="coord-label">CAREER &amp; HUMAN NOTE</span>
+          <p style="color: var(--on-surface-variant);">${sel.human}</p>
+        </div>
+      `;
+    }
+
+    function setDomainFilter(domain) {
+      activeDomain = domain;
+      selectedResearcherIdx = 0;
+      const btns = document.querySelectorAll(`[data-domain]`);
+      btns.forEach((b) => {
+        b.setAttribute(`aria-pressed`, b.dataset.domain === domain ? `true` : `false`);
+      });
+      renderArchive();
+    }
+
+    function onSearchInput(val) {
+      searchQuery = val || ``;
+      selectedResearcherIdx = 0;
+      renderArchive();
+    }
+
+    function selectResearcher(idx) {
+      selectedResearcherIdx = idx;
+      renderArchive();
+    }
+
+    function resetArchiveFilters() {
+      activeDomain = `all`;
+      searchQuery = ``;
+      selectedResearcherIdx = 0;
+      const input = document.getElementById(`archive-search`);
+      if (input) input.value = ``;
+      const btns = document.querySelectorAll(`[data-domain]`);
+      btns.forEach((b) => {
+        b.setAttribute(`aria-pressed`, b.dataset.domain === `all` ? `true` : `false`);
+      });
+      renderArchive();
+    }
+
+    // =========================================================================
+    // SECTION 3: MOBILITY TRAJECTORIES
+    // =========================================================================
+    function selectJourney(idx) {
+      const j = JOURNEYS[idx];
+      if (!j) return;
+
+      const btns = document.querySelectorAll(`.journey-btn`);
+      btns.forEach((b, i) => {
+        b.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      });
+
+      const el = document.getElementById(`journey-detail`);
+      if (!el) return;
+
+      const stopsHtml = j.stops.map((s, i) => `
+        <div class="route-step">
+          <span class="route-step-num">STAGE 0${i + 1}</span>
+          <div class="route-step-place">${s.place}</div>
+          <p class="route-step-note">${s.note}</p>
+        </div>
+      `).join(``);
+
+      el.innerHTML = `
+        <span class="badge badge-brass">${j.tagline}</span>
+        <h3 style="font-family: var(--font-headline); font-weight: 500; font-size: var(--headline-size); margin: var(--space-sm) 0 var(--space-xs); line-height: 1.12;">${j.name}</h3>
+        <p style="margin: 0; color: var(--on-surface-variant);">${j.summary}</p>
+        <div class="route-stops">${stopsHtml}</div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 4: THREE WISHES CHART + TESTIMONIES
+    // =========================================================================
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function selectWish(idx) {
+      activeWishIdx = idx;
+      const w = WISHES_DATA[idx];
+      if (!w) return;
+
+      const btns = document.querySelectorAll(`[data-wish]`);
+      btns.forEach((b, i) => {
+        b.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      });
+
+      if (wishesChart) {
+        const focal = getToken(`--data-1`);
+        const rest = getToken(`--data-context`);
+        wishesChart.data.datasets[0].backgroundColor = WISHES_DATA.map((_, i) => i === idx ? focal : rest);
+        wishesChart.update();
+      }
+
+      const panel = document.getElementById(`wish-detail`);
+      if (!panel) return;
+
+      const voicesHtml = w.voices.map((v) => `
+        <div class="testimony-item">
+          <span class="testimony-who">${v.who}</span>
+          <p class="testimony-text">${v.text}</p>
+        </div>
+      `).join(``);
+
+      panel.innerHTML = `
+        <span class="badge badge-brass">${w.count} OF 24 EXPLICIT TESTIMONIES</span>
+        <h3 style="font-family: var(--font-headline); font-weight: 500; font-size: var(--headline-size); margin: var(--space-sm) 0 var(--space-xs); line-height: 1.12;">${w.label}</h3>
+        <p style="margin: 0; color: var(--on-surface-variant);">${w.summary}</p>
+        <div class="testimony-list">${voicesHtml}</div>
+      `;
+    }
+
+    function initWishesChart() {
+      const canvas = document.getElementById(`wishes-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const focal = getToken(`--data-1`);
+      const rest = getToken(`--data-context`);
+      const textMuted = getToken(`--on-surface-variant`);
+      const textMain = getToken(`--on-surface`);
+      const gridColor = getToken(`--outline-variant`);
+      const borderStrong = getToken(`--outline`);
+      const surfaceHigh = getToken(`--surface-container-high`);
+      const labelFont = getToken(`--font-label`);
+
+      wishesChart = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: WISHES_DATA.map((d) => d.short),
+          datasets: [{
+            label: `Mentions across 24 testimonies`,
+            data: WISHES_DATA.map((d) => d.count),
+            backgroundColor: WISHES_DATA.map((_, i) => i === activeWishIdx ? focal : rest),
+            borderRadius: 3,
+            barThickness: 24
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: function (evt, elements) {
+            if (elements && elements.length > 0) {
+              selectWish(elements[0].index);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: surfaceHigh,
+              borderColor: borderStrong,
+              borderWidth: 1,
+              titleColor: textMain,
+              bodyColor: textMuted,
+              titleFont: { family: labelFont, size: 12 },
+              bodyFont: { family: labelFont, size: 12 },
+              padding: 10,
+              callbacks: {
+                label: function (ctx) {
+                  return ` ${ctx.parsed.x} of 24 testimonies — click to inspect`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              suggestedMax: 12,
+              ticks: {
+                stepSize: 2,
+                color: textMuted,
+                font: { family: labelFont, size: 11 }
+              },
+              grid: {
+                color: gridColor,
+                tickBorderDash: [2, 3]
+              },
+              border: { display: false }
+            },
+            y: {
+              ticks: {
+                color: getToken(`--on-surface`),
+                font: { family: labelFont, size: 12 }
+              },
+              grid: { display: false },
+              border: { color: gridColor }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & BOOT
+    // =========================================================================
+    function initScrollReveals() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach((s) => s.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach((s) => obs.observe(s));
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      selectScale(0);
+      renderArchive();
+      selectJourney(0);
+      initWishesChart();
+      selectWish(0);
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>
