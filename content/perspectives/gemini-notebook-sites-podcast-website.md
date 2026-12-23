@@ -1,8 +1,8 @@
 ---
 title: "Gemini Notebook Sites Review: My Podcast as a Website"
-date: 2026-12-18
-lastmod: 2026-12-18
-draft: true
+date: 2026-12-23
+lastmod: 2026-12-23
+draft: false
 description: "Gemini Notebook Sites (NotebookLM) review: I turned 233 podcast episodes into a website with no prompt. What impressed me and what it got wrong."
 keywords: ["Gemini Notebook Sites", "Gemini Notebook Sites review", "NotebookLM Sites", "NotebookLM website", "turn podcast into website with AI", "Gemini Notebook for podcasts", "Gemini Notebook accuracy"]
 author: "Pranoti Kshirsagar"
